@@ -1,0 +1,24 @@
+{
+  "name": "A4_sdtw_raw",
+  "method": "sdtw",
+  "metric": "euclid",
+  "norm": "none",
+  "cohort": 100,
+  "protocol": "qgroup",
+  "raw": true,
+  "no_trim": false,
+  "velocity": false,
+  "face": false,
+  "hand_weight": 1.0,
+  "max_pairs": 0,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "feat_config": "normalize0_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "threshold": -1.8622372150421143,
+  "feature_dim": 100,
+  "match_ms_per_pair": 1.0914924979691503,
+  "runtime_s": 32.47938847541809
+}

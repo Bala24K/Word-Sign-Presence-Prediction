@@ -1,0 +1,10 @@
+sel+dev pairs 7097, queries 415, sentences 4675
+t-norm stats 219s
+[TTA none            ] sel auc=0.5513 acc=0.5413 | dev auc=0.5819 acc=0.5501 | hand lost 0.000 | 6s
+[TTA zoom            ] sel auc=0.5527 acc=0.5448 | dev auc=0.5888 acc=0.5586 | hand lost 0.099 | 20s
+[TTA shear           ] sel auc=0.5525 acc=0.5423 | dev auc=0.5823 acc=0.5478 | hand lost 0.030 | 20s
+[TTA crop            ] sel auc=0.5512 acc=0.5413 | dev auc=0.5816 acc=0.5499 | hand lost 0.030 | 21s
+[TTA zoom+shear      ] sel auc=0.5532 acc=0.5427 | dev auc=0.5875 acc=0.5577 | hand lost 0.103 | 22s
+[TTA zoom+crop       ] sel auc=0.5516 acc=0.5427 | dev auc=0.5870 acc=0.5577 | hand lost 0.103 | 22s
+[TTA shear+crop      ] sel auc=0.5522 acc=0.5409 | dev auc=0.5819 acc=0.5530 | hand lost 0.031 | 27s
+[TTA zoom+shear+crop ] sel auc=0.5505 acc=0.5444 | dev auc=0.5865 acc=0.5567 | hand lost 0.100 | 21s

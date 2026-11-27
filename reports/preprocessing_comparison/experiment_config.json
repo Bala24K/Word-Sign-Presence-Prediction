@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-22",
+  "purpose": "controlled comparison of query-video preprocessing, fixed deployed system",
+  "subset": {
+    "seed": 0,
+    "per_stratum": 10,
+    "strata": "query length tertile x active-frame any-hand detection (median split)",
+    "pool": "queries with >=1 positive and >=1 negative fold-0 pair-protocol DEV pair",
+    "files": [
+      "selected_queries.csv",
+      "selected_dev_pairs.csv"
+    ]
+  },
+  "extraction": {
+    "tool": "MediaPipe HolisticLandmarker (Tasks API, VIDEO mode), model models/mediapipe/holistic_landmarker.task",
+    "fresh_landmarker_per_video": true,
+    "sampling": "~15.0 fps of the file's own frame rate (step = fps/15)",
+    "encoder_for_written_videos": "OpenCV VideoWriter, fourcc mp4v, same 300x300 size"
+  },
+  "variants_extracted": {
+    "B_orig": "original file, fresh MediaPipe run (no re-encoding)",
+    "R_reenc": "identity transform written with the experiment's encoder (codec control for C/D/E/F)",
+    "C_crop": "square upper-body crop (nose, shoulders, elbows, wrists, hands; 10% margin) resized to 300x300",
+    "D_mirror": "horizontal flip of every frame",
+    "E_slow": "0.75x speed: same frames, frame rate x 0.75 (extractor keeps 1/0.75 as many frames)",
+    "F_fast": "1.25x speed: same frames, frame rate x 1.25 (extractor keeps 1/1.25 as many frames)"
+  },
+  "variants_scored": {
+    "B_cache": "cached holistic_v1 landmarks (what the system was evaluated on)",
+    "B_orig": "fresh landmarks, default features",
+    "A_notrim": "B_orig landmarks, FeatConfig(trim_query=False)",
+    "R_reenc": "default features",
+    "C_crop": "default features",
+    "D_mirror": "default features",
+    "E_slow": "default features",
+    "F_fast": "default features"
+  },
+  "speed_factors": {
+    "E_slow": 0.75,
+    "F_fast": 1.25
+  },
+  "crop": "square box over nose, shoulders, elbows, wrists, both hands (0.5-99.5% quantiles over the video) + 10% margin, clipped to frame, resized back to 300x300 (cubic up / area down), landmarks mapped back",
+  "fixed_system": {
+    "runs": [
+      "P1b_pair_s0_e40",
+      "P1b_pair_s1_e40",
+      "X1_pair_s2_e40",
+      "X1_pair_s3_e40"
+    ],
+    "score": "p1_sigma_handmax (4 mirror views)",
+    "exemplars": "learned-space, pool = fit + sel labels",
+    "fusion": "ECDF percentiles, P1 0.75 + exemplar 0.25 (reports/contrastive/fusion_CANDIDATE_P1_4seed.json)",
+    "threshold": 0.4780425329868053,
+    "references": "saved sel score files (no new tuning)"
+  },
+  "statistics": "query-clustered bootstrap, 2000 resamples, seed 0; reference = B_orig"
+}

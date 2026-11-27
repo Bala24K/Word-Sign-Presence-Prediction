@@ -1,0 +1,21 @@
+[ZQ_all_s0_e15] protocol=pair fit=17857 sel=2501 dev=5034
+featurized 9267 videos in 34s
+C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py:238: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  sb += lb.item() * len(y); sn += float(ln) * len(y); n += len(y)
+ep00 bce=0.6940 nce=2.4377 sel_auc=0.4980 78s
+ep01 bce=0.6935 nce=2.2201 sel_auc=0.5227 63s
+ep02 bce=0.6935 nce=2.1619 sel_auc=0.5308 59s
+ep03 bce=0.6933 nce=2.1339 sel_auc=0.5239 59s
+ep04 bce=0.6932 nce=2.1153 sel_auc=0.5255 56s
+ep05 bce=0.6932 nce=2.0960 sel_auc=0.5272 57s
+ep06 bce=0.6931 nce=2.0832 sel_auc=0.5274 54s
+ep07 bce=0.6932 nce=2.0699 sel_auc=0.5300 54s
+ep08 bce=0.6931 nce=2.0377 sel_auc=0.5394 55s
+ep09 bce=0.6927 nce=1.9927 sel_auc=0.5497 55s
+ep10 bce=0.6915 nce=1.9493 sel_auc=0.5626 54s
+ep11 bce=0.6835 nce=1.9180 sel_auc=0.5816 54s
+ep12 bce=0.6762 nce=1.9018 sel_auc=0.5971 55s
+ep13 bce=0.6724 nce=1.8883 sel_auc=0.6035 49s
+ep14 bce=0.6719 nce=1.8871 sel_auc=0.6057 53s
+[ZQ_all_s0_e15] params=3965187 best_sel_auc=0.6057 thr=-0.003 | DEV n=5034 acc=0.5658 macroF1=0.5606 auc=0.5874 | fit auc=0.6104 | 896s

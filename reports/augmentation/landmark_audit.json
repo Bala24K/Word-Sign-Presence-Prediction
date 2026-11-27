@@ -1,0 +1,66 @@
+{
+  "zoom|query": {
+    "n": 300,
+    "features_unchanged_share": 0.26666666666666666,
+    "mean_abs_feature_change": 0.02266884036362171,
+    "hand_detections_lost_share": 0.1030021672434363,
+    "videos_losing_any_hand_frames": 0.7333333333333333,
+    "body_points_out_of_frame": 0.19965535258895428
+  },
+  "zoom|sentence": {
+    "n": 300,
+    "features_unchanged_share": 0.84,
+    "mean_abs_feature_change": 0.0017736107110977173,
+    "hand_detections_lost_share": 0.003923469523721594,
+    "videos_losing_any_hand_frames": 0.16,
+    "body_points_out_of_frame": 0.008041096913214944
+  },
+  "shear|query": {
+    "n": 300,
+    "features_unchanged_share": 0.0,
+    "mean_abs_feature_change": 0.0397036038339138,
+    "hand_detections_lost_share": 0.029668971877491804,
+    "videos_losing_any_hand_frames": 0.5066666666666667,
+    "body_points_out_of_frame": 0.1265142053460526
+  },
+  "shear|sentence": {
+    "n": 300,
+    "features_unchanged_share": 0.0033333333333333335,
+    "mean_abs_feature_change": 0.037316158413887024,
+    "hand_detections_lost_share": 0.0008960947850546437,
+    "videos_losing_any_hand_frames": 0.06333333333333334,
+    "body_points_out_of_frame": 0.0033095965706862115
+  },
+  "crop|query": {
+    "n": 300,
+    "features_unchanged_share": 0.013333333333333334,
+    "mean_abs_feature_change": 0.027693336829543114,
+    "hand_detections_lost_share": 0.028692248415533264,
+    "videos_losing_any_hand_frames": 0.51,
+    "body_points_out_of_frame": 0.13792876998184217
+  },
+  "crop|sentence": {
+    "n": 300,
+    "features_unchanged_share": 0.0,
+    "mean_abs_feature_change": 0.024347424507141113,
+    "hand_detections_lost_share": 0.0019185375055676464,
+    "videos_losing_any_hand_frames": 0.13666666666666666,
+    "body_points_out_of_frame": 0.012850051652489822
+  },
+  "zoom+shear+crop|query": {
+    "n": 300,
+    "features_unchanged_share": 0.0,
+    "mean_abs_feature_change": 0.04883209615945816,
+    "hand_detections_lost_share": 0.10008749523862165,
+    "videos_losing_any_hand_frames": 0.7433333333333333,
+    "body_points_out_of_frame": 0.21383910422604183
+  },
+  "zoom+shear+crop|sentence": {
+    "n": 300,
+    "features_unchanged_share": 0.0,
+    "mean_abs_feature_change": 0.05343027040362358,
+    "hand_detections_lost_share": 0.006049842871724421,
+    "videos_losing_any_hand_frames": 0.2733333333333333,
+    "body_points_out_of_frame": 0.030023936706029448
+  }
+}

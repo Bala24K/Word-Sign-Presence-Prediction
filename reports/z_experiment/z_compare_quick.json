@@ -1,0 +1,67 @@
+{
+  "protocol": "fold-0 pair split: fit 17,857 / sel 2,501 / dev 5,034; dev is held out; QUICK: 15 epochs, seed 0 only, no early stopping (not the 40-epoch recipe)",
+  "single_model": {
+    "xy seed 0": {
+      "numbers_per_frame": 100,
+      "dev_auc": 0.6098,
+      "dev_acc": 0.5667,
+      "dev_macro_f1": 0.5591,
+      "best_sel_auc": 0.6148,
+      "epochs_run": 15
+    },
+    "xy+hand z seed 0": {
+      "numbers_per_frame": 142,
+      "dev_auc": 0.597,
+      "dev_acc": 0.5648,
+      "dev_macro_f1": 0.5647,
+      "best_sel_auc": 0.6055,
+      "epochs_run": 15
+    },
+    "xy+all z seed 0": {
+      "numbers_per_frame": 149,
+      "dev_auc": 0.5874,
+      "dev_acc": 0.5658,
+      "dev_macro_f1": 0.5606,
+      "best_sel_auc": 0.6057,
+      "epochs_run": 15
+    }
+  },
+  "paired_vs_xy": {
+    "xy+hand z seed 0": {
+      "d_auc": -0.0129,
+      "ci_auc": [
+        -0.0286,
+        0.0035
+      ],
+      "d_acc": -0.002,
+      "ci_acc": [
+        -0.0177,
+        0.0139
+      ]
+    },
+    "xy+all z seed 0": {
+      "d_auc": -0.0224,
+      "ci_auc": [
+        -0.0396,
+        -0.0057
+      ],
+      "d_acc": -0.001,
+      "ci_acc": [
+        -0.0197,
+        0.0153
+      ]
+    },
+    "xy+all z vs xy+hand z, seed 0": {
+      "d_auc": -0.0096,
+      "ci_auc": [
+        -0.025,
+        0.0056
+      ],
+      "d_acc": 0.001,
+      "ci_acc": [
+        -0.0151,
+        0.0165
+      ]
+    }
+  }
+}

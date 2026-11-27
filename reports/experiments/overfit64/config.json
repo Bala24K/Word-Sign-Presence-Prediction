@@ -1,0 +1,23 @@
+{
+  "name": "overfit64",
+  "protocol": "qgroup",
+  "heads": [
+    "simcnn"
+  ],
+  "d": 128,
+  "layers": 4,
+  "dropout": 0.1,
+  "epochs": 40,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.01,
+  "patience": 100,
+  "velocity": false,
+  "no_aug": false,
+  "overfit": 64,
+  "predict": [],
+  "seed": 0,
+  "threshold": -0.73046875,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "runtime_s": 33.87380123138428
+}

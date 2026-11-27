@@ -1,0 +1,47 @@
+
+====================================================================================================
+STAGE 1-2 · dataset (src/wpp/data.py: CSV, load_split, video_index)
+====================================================================================================
+
+[train] data\raw\train\train_dataset_final.csv
+  columns      : ['sentence_id', 'query_id', 'is_present']
+  rows         : 25,432   unique (sentence, query) pairs: 25,392   exact duplicate rows: 40
+  unique videos: 1,410 queries, 7,857 sentences
+  labels       : 0 -> 12,716   1 -> 12,716   (pairs with conflicting duplicate labels: 0)
+  reuse        : a query video appears in 18.0 pairs on average, a sentence video in 3.2
+
+[val] data\raw\val\val_WPP.csv
+  columns      : ['sentence_id', 'query_id']
+  rows         : 1,413   unique (sentence, query) pairs: 1,413   exact duplicate rows: 0
+  unique videos: 576 queries, 1,258 sentences
+  labels       : NONE (hidden by the organisers) -> cannot be evaluated internally
+
+[test] data\raw\test\test_WPP.csv
+  columns      : ['sentence_id', 'query_id']
+  rows         : 1,413   unique (sentence, query) pairs: 1,412   exact duplicate rows: 1
+  unique videos: 555 queries, 1,266 sentences
+  labels       : NONE (hidden by the organisers) -> cannot be evaluated internally
+
+[val vs train] val queries seen in train: 99.6%; val sentences seen in train: 96.4%; val pairs that repeat a train pair: 0
+
+first 5 training rows (exactly as in the CSV):
+        sentence_id   query_id  is_present
+vHvDLQyGrNQ_clip_10 KUos8ipkeL           1
+ DiGgGp4poXs_clip_5 janSq5jj5i           0
+ kES_ZNjFKz8_clip_3 vEHaJ1KwJ0           0
+ MUmxy3Ds1CU_clip_5 rsBsrs30yK           0
+aWLbyUnJzS4_clip_20 IkCE662nTy           1
+
+====================================================================================================
+STAGE 1 · one real positive and one real negative pair for the SAME query sign (fold-0 dev pairs)
+====================================================================================================
+  clear_pos: query BCg3zE796A + sentence nXA9Qpj2z7E_clip_11  ->  is_present = 1
+             query file   : C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_query_videos\train_query_videos\BCg3zE796A.mp4
+             sentence file: C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_sentence_videos\train_sentence_videos\nXA9Qpj2z7E_clip_11.mp4
+  clear_neg: query BCg3zE796A + sentence QZBfmttsurc_clip_15  ->  is_present = 0
+             query file   : C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_query_videos\train_query_videos\BCg3zE796A.mp4
+             sentence file: C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_sentence_videos\train_sentence_videos\QZBfmttsurc_clip_15.mp4
+
+  query BCg3zE796A occurs in 143 training pairs: 62 positive, 81 negative
+  -> the label belongs to the PAIR, not to a video; the same query is 1 with some sentences and 0 with others.
+  -> the sentence ID prefix before '_clip_' is the source broadcast (used for same-source exclusion): nXA9Qpj2z7E

@@ -1,0 +1,25 @@
+{
+  "name": "p1_mil_lr3e4",
+  "protocol": "pair",
+  "arch": "mil",
+  "no_qvideo": false,
+  "heads": [
+    "simcnn"
+  ],
+  "d": 128,
+  "layers": 4,
+  "dropout": 0.1,
+  "epochs": 40,
+  "bs": 64,
+  "lr": 0.0003,
+  "wd": 0.01,
+  "patience": 5,
+  "velocity": false,
+  "no_aug": false,
+  "overfit": 0,
+  "predict": [],
+  "seed": 0,
+  "threshold": 0.12607519328594208,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "runtime_s": 460.8539459705353
+}

@@ -1,0 +1,82 @@
+{
+  "by_n_positive_exemplars": [
+    {
+      "bin": "0 (fallback)",
+      "n": 155,
+      "accuracy": 0.49032258064516127,
+      "pos_rate": 0.7419354838709677,
+      "auc_eligible_fused": null
+    },
+    {
+      "bin": "1-2",
+      "n": 411,
+      "accuracy": 0.49391727493917276,
+      "pos_rate": 0.49635036496350365,
+      "auc_eligible_fused": 0.5349886331344131
+    },
+    {
+      "bin": "3-5",
+      "n": 462,
+      "accuracy": 0.5411255411255411,
+      "pos_rate": 0.487012987012987,
+      "auc_eligible_fused": 0.574017815283638
+    },
+    {
+      "bin": "6-8",
+      "n": 4006,
+      "accuracy": 0.6043434847728407,
+      "pos_rate": 0.499500748876685,
+      "auc_eligible_fused": 0.6443897751872194
+    }
+  ],
+  "by_query_any_hand_detection_rate": [
+    {
+      "bin": "<40%",
+      "n": 1185,
+      "accuracy": 0.5670886075949367,
+      "pos_rate": 0.5004219409282701,
+      "auc_eligible_fused": 0.5931955244721574
+    },
+    {
+      "bin": "40-70%",
+      "n": 3639,
+      "accuracy": 0.5935696619950536,
+      "pos_rate": 0.5081066226985436,
+      "auc_eligible_fused": 0.6316270417335628
+    },
+    {
+      "bin": ">70%",
+      "n": 210,
+      "accuracy": 0.5619047619047619,
+      "pos_rate": 0.49047619047619045,
+      "auc_eligible_fused": 0.6467356173238527
+    }
+  ],
+  "by_sentence_length_frames": [
+    {
+      "bin": "<60 (<4 s)",
+      "n": 1141,
+      "accuracy": 0.5661700262927257,
+      "pos_rate": 0.5048203330411919,
+      "auc_eligible_fused": 0.5965914209598332
+    },
+    {
+      "bin": "60-90",
+      "n": 2853,
+      "accuracy": 0.5881528215913074,
+      "pos_rate": 0.49842271293375395,
+      "auc_eligible_fused": 0.6205149304164999
+    },
+    {
+      "bin": ">90 (>6 s)",
+      "n": 1040,
+      "accuracy": 0.6019230769230769,
+      "pos_rate": 0.5259615384615385,
+      "auc_eligible_fused": 0.6645271707208393
+    }
+  ],
+  "error_types_full_dev": {
+    "false_positive_rate": 0.35435918039373243,
+    "false_negative_rate": 0.4722986247544204
+  }
+}

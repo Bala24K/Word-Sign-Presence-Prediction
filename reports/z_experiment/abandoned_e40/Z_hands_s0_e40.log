@@ -1,0 +1,12 @@
+[Z_hands_s0_e40] protocol=pair fit=17857 sel=2501 dev=5034
+featurized 9267 videos in 26s
+C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py:238: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  sb += lb.item() * len(y); sn += float(ln) * len(y); n += len(y)
+ep00 bce=0.6934 nce=2.5481 sel_auc=0.4935 67s
+ep01 bce=0.6938 nce=2.3867 sel_auc=0.5188 48s
+ep02 bce=0.6936 nce=2.3099 sel_auc=0.5346 49s
+ep03 bce=0.6933 nce=2.2694 sel_auc=0.5393 39s
+ep04 bce=0.6933 nce=2.2317 sel_auc=0.5465 38s
+ep05 bce=0.6932 nce=2.2090 sel_auc=0.5375 38s
+ep06 bce=0.6932 nce=2.1837 sel_auc=0.5346 40s

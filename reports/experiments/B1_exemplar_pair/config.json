@@ -1,0 +1,18 @@
+{
+  "name": "B1_exemplar_pair",
+  "protocol": "pair",
+  "W": 12,
+  "stride": 4,
+  "cohort": 64,
+  "max_ex": 8,
+  "no_neg": false,
+  "velocity": false,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "threshold": 0.1331017017364502,
+  "runtime_s": 414.5533673763275,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2"
+}

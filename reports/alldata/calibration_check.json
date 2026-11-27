@@ -1,0 +1,121 @@
+{
+  "C1_oof_rates": [
+    {
+      "fold": 0,
+      "pred_pos_rate": 0.4731823599523242,
+      "base_rate": 0.5055621771950735,
+      "acc_sel_threshold": 0.7077870480731029
+    },
+    {
+      "fold": 1,
+      "pred_pos_rate": 0.4923939151321057,
+      "base_rate": 0.4923939151321057,
+      "acc_sel_threshold": 0.7173738991192954
+    },
+    {
+      "fold": 2,
+      "pred_pos_rate": 0.48492016558249557,
+      "base_rate": 0.4949733885274985,
+      "acc_sel_threshold": 0.7289572245219791
+    },
+    {
+      "fold": 3,
+      "pred_pos_rate": 0.4788954635108481,
+      "base_rate": 0.5069033530571992,
+      "acc_sel_threshold": 0.709664694280079
+    },
+    {
+      "fold": 4,
+      "pred_pos_rate": 0.50814332247557,
+      "base_rate": 0.5039279555470396,
+      "acc_sel_threshold": 0.7091396819314045
+    }
+  ],
+  "C1_summary": {
+    "pred_rate_mean": 0.48750704533066874,
+    "pred_rate_sd": 0.013562681614607996,
+    "pred_rate_range": [
+      0.4731823599523242,
+      0.50814332247557
+    ]
+  },
+  "C2_rate_transfer": [
+    {
+      "fold": 0,
+      "transferred_rate": 0.4910882166752549,
+      "realised_rate": 0.49106078665077474,
+      "acc_rate_threshold": 0.7077870480731029,
+      "acc_sel_threshold": 0.7077870480731029
+    },
+    {
+      "fold": 1,
+      "transferred_rate": 0.4862853278803095,
+      "realised_rate": 0.48618895116092875,
+      "acc_rate_threshold": 0.717173738991193,
+      "acc_sel_threshold": 0.7173738991192954
+    },
+    {
+      "fold": 2,
+      "transferred_rate": 0.488153765267712,
+      "realised_rate": 0.4880741178789671,
+      "acc_rate_threshold": 0.729745712596097,
+      "acc_sel_threshold": 0.7289572245219791
+    },
+    {
+      "fold": 3,
+      "transferred_rate": 0.48965994078562386,
+      "realised_rate": 0.4897435897435897,
+      "acc_rate_threshold": 0.7074950690335305,
+      "acc_sel_threshold": 0.709664694280079
+    },
+    {
+      "fold": 4,
+      "transferred_rate": 0.48234797604444335,
+      "realised_rate": 0.4822762981414064,
+      "acc_rate_threshold": 0.7100977198697068,
+      "acc_sel_threshold": 0.7091396819314045
+    }
+  ],
+  "C2_summary": {
+    "mean_acc_sel": 0.7145845095851722,
+    "mean_acc_rate": 0.7144598577127261
+  },
+  "C3_fold0_simulation": {
+    "reference_candidate_fit_only_1seed": {
+      "sel_threshold": 0.5829268292682928,
+      "dev_pred_rate": 0.4054429876837505,
+      "accuracy": 0.698450536352801,
+      "macro_f1": 0.6960431737663269,
+      "roc_auc": 0.7870293732501592
+    },
+    "ref_in_sample_sel": {
+      "rate_matched": {
+        "threshold": 0.5204668132746901,
+        "pred_rate": 0.4054429876837505,
+        "accuracy": 0.7036154151767978,
+        "macro_f1": 0.701249285414598,
+        "roc_auc": 0.8019597427107564
+      },
+      "in_sample_sel_threshold_for_contrast": {
+        "threshold": 0.5069609656137546,
+        "pred_rate": 0.41994437822804925,
+        "accuracy": 0.7038140643623361
+      }
+    },
+    "ref_unlabelled_dev": {
+      "rate_matched": {
+        "threshold": 0.5884418267728615,
+        "pred_rate": 0.4054429876837505,
+        "accuracy": 0.7032181168057211,
+        "macro_f1": 0.7008488152878078,
+        "roc_auc": 0.8023744554625816
+      },
+      "in_sample_sel_threshold_for_contrast": {
+        "threshold": 0.5457813441664929,
+        "pred_rate": 0.4499404052443385,
+        "accuracy": 0.7119586809694081
+      }
+    },
+    "agreement_between_references": 0.9940405244338498
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 0,
+  "eligible_queries": 556,
+  "selected_queries": 60,
+  "dev_pairs": 622,
+  "dev_pos_rate": 0.5273,
+  "hand_vis_median_split": 0.8415,
+  "length_tertile_bounds_T": [
+    51,
+    60
+  ],
+  "strata_counts": "{('short', 'high'): 10, ('short', 'low'): 10, ('medium', 'high'): 10, ('medium', 'low'): 10, ('long', 'high'): 10, ('long', 'low'): 10}",
+  "signer_identity": "not available in the dataset (no metadata); not stratified",
+  "background_framing": "no metadata; all sampled videos are 300x300 studio recordings"
+}

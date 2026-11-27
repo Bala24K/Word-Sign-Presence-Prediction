@@ -1,0 +1,23 @@
+{
+  "name": "early_simcnn_pair",
+  "protocol": "pair",
+  "heads": [
+    "simcnn"
+  ],
+  "d": 128,
+  "layers": 4,
+  "dropout": 0.1,
+  "epochs": 25,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.01,
+  "patience": 5,
+  "velocity": false,
+  "no_aug": false,
+  "overfit": 0,
+  "predict": [],
+  "seed": 0,
+  "threshold": -0.0039520263671875,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "runtime_s": 142.79888081550598
+}

@@ -1,0 +1,52 @@
+
+====================================================================================================
+PART A (illustrative toy numbers, not experiment results)
+====================================================================================================
+BCE with label smoothing 0.1 (train_contrastive.py:198-199):  yt = y*(1-0.1) + 0.5*0.1;  loss = BCEwithLogits(logit, yt)
+  y=1 target 0.95  logit +3.0 -> p 0.953  loss by hand 0.1986  torch 0.1986
+  y=1 target 0.95  logit -1.0 -> p 0.269  loss by hand 1.2633  torch 1.2633
+  y=0 target 0.05  logit -2.0 -> p 0.119  loss by hand 0.2269  torch 0.2269
+  y=1 target 0.95  logit +0.0 -> p 0.500  loss by hand 0.6931  torch 0.6931
+  logit 0 (p = 0.5) gives ln 2 = 0.6931 for any label: the value a model that learns nothing stays at.
+
+MIL-NCE on 3 positive pairs with 3-d unit embeddings (wpp.contrastive.mil_nce, tau = 0.07):
+  sigma[i, j] = max over frames t of <z_s,i[t], v_j>   (rows = sentences, columns = queries)
+    +0.995  +0.577  +0.577
+    +0.577  +0.995  +0.577
+    +0.800  +0.577  +0.995
+  row loss (each sentence picks its query) 0.0242; column loss 0.0242; MIL-NCE = 0.5*(rows+cols) = 0.0242
+  project function mil_nce(...)            = 0.0242   (identical)
+  the diagonal (own query) is highest in every row; sigma[2,0] = 0.80 is a HARD NEGATIVE: sentence 2 has a frame
+  that resembles query 0, so the loss pushes that similarity down unless labels say the pair is also positive.
+  if training labels say (s2, q0) is ALSO a positive pair, that cell is masked: mil_nce = 0.0034
+  -> the loss no longer pushes a genuine match apart (contrastive.py lines 117-121).
+  if all similarities were equal (an untrained, uninformative space): mil_nce = 1.0986 = ln 3 = 1.0986
+  -> the contrastive analogue of BCE's ln 2: the loss starts at ln(#positives) and falls only when each sentence
+     becomes measurably closer to its own query (with ~16 positives per batch: ln 16 = 2.77; real logs below start at 2.5).
+
+Total loss per batch: loss = BCE + 0.3 * MIL-NCE (train_contrastive.py:201).
+
+====================================================================================================
+PART B (real logged training results, reports/experiments/<run>/metrics.json)
+====================================================================================================
+same model, same data, same seed, 30 epochs; only nce_weight differs (0.3 vs 0):
+  epoch |  with MIL-NCE: bce   nce   sel AUC |  BCE only: bce    sel AUC
+     1  |            0.6936 2.534  0.516  |        0.6936   0.508
+     5  |            0.6933 2.258  0.536  |        0.6933   0.497
+     9  |            0.6925 2.147  0.557  |        0.6932   0.496
+    10  |            0.6872 2.130  0.575  |        0.6932   0.506
+    13  |            0.6659 2.019  0.620  |        0.6932   0.489
+    17  |            0.6348 1.837  0.666  |        0.6932   0.515
+    21  |            0.6071 1.706  0.695  |        0.6931   0.507
+    26  |            0.5746 1.573  0.715  |        0.6931   0.501
+    30  |            0.5667 1.539  0.721  |        0.6931   0.507
+  final dev: with MIL-NCE acc 0.637 AUC 0.717 (head) | BCE only acc 0.499 AUC 0.501
+  reading: with MIL-NCE, sel AUC is flat for ~8 epochs (the contrastive term is arranging the space), then rises;
+  BCE alone never leaves bce = 0.693 = ln 2.
+
+checkpoint selection (P1b_pair_s0_e40, 40 epochs): torch.save whenever sel AUC improves (train_contrastive.py:215-217);
+  best epoch 40 (sel AUC 0.7642); last epoch sel AUC 0.7642
+  ALL_P1_s0_e40: all-data run, last of 40 epochs kept; its 'sel AUC' 0.927 is IN-SAMPLE (sel was training data)
+  ALL_P1_s1_e40: not finished yet
+  ALL_P1_s2_e40: not finished yet
+  ALL_P1_s3_e40: not finished yet

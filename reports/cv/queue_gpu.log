@@ -1,0 +1,9 @@
+22:19 done CV1_P1_s0_e40: [CV1_P1_s0_e40] params=3952643 best_sel_auc=0.7669 thr=-0.239 | DEV n=4996 acc=0.6827 macroF1=0.6809 auc=0.7665 | fit auc=0.9062 | 2217s
+22:56 done CV2_P1_s0_e40: [CV2_P1_s0_e40] params=3952643 best_sel_auc=0.7553 thr=0.119 | DEV n=5073 acc=0.6958 macroF1=0.6958 auc=0.7765 | fit auc=0.9172 | 2100s
+23:34 done CV3_P1_s0_e40: [CV3_P1_s0_e40] params=3952643 best_sel_auc=0.7435 thr=0.023 | DEV n=5070 acc=0.6726 macroF1=0.6721 auc=0.7540 | fit auc=0.8668 | 2187s
+00:13 done CV4_P1_s0_e40: [CV4_P1_s0_e40] params=3952643 best_sel_auc=0.7765 thr=0.073 | DEV n=5219 acc=0.6835 macroF1=0.6834 auc=0.7660 | fit auc=0.9091 | 2217s
+00:54 done R_P1b_pair_s0_e40: [R_P1b_pair_s0_e40] params=3952643 best_sel_auc=0.7642 thr=-0.125 | DEV n=5034 acc=0.6790 macroF1=0.6775 auc=0.7526 | fit auc=0.8966 | 2348s
+01:30 done CV1_P1_s1_e40: [CV1_P1_s1_e40] params=3952643 best_sel_auc=0.7733 thr=-0.151 | DEV n=4996 acc=0.6777 macroF1=0.6771 auc=0.7580 | fit auc=0.9073 | 2040s
+02:10 done CV2_P1_s1_e40: [CV2_P1_s1_e40] params=3952643 best_sel_auc=0.7594 thr=-0.028 | DEV n=5073 acc=0.6903 macroF1=0.6901 auc=0.7698 | fit auc=0.8912 | 2132s
+02:45 done CV3_P1_s1_e40: [CV3_P1_s1_e40] params=3952643 best_sel_auc=0.7563 thr=0.106 | DEV n=5070 acc=0.6734 macroF1=0.6734 auc=0.7483 | fit auc=0.8789 | 2023s
+03:19 done CV4_P1_s1_e40: [CV4_P1_s1_e40] params=3952643 best_sel_auc=0.7606 thr=0.008 | DEV n=5219 acc=0.6906 macroF1=0.6905 auc=0.7654 | fit auc=0.9037 | 1909s

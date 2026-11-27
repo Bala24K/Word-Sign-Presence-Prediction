@@ -1,0 +1,2 @@
+[B3_exemplar_det_euclid] DEV n=5034 acc=0.5717 f1=0.5091 auc=0.5984 | with-pos-ex (0.97) acc=0.5809 auc=0.6105 | sel_auc=0.6133 665s
+[B4_exemplar_det_cosine] DEV n=5034 acc=0.5687 f1=0.5279 auc=0.5888 | with-pos-ex (0.97) acc=0.5786 auc=0.6021 | sel_auc=0.6047 504s

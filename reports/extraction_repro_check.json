@@ -1,0 +1,78 @@
+[
+  {
+    "kind": "query",
+    "id": "RDzJd8q6Ze",
+    "frames_equal": true,
+    "bit_identical_pose": false,
+    "mean_abs_pose_xy_diff": 0.008842206560075283,
+    "hand_detection_agreement": 1.0,
+    "featurized_shapes": [
+      [
+        26,
+        100
+      ],
+      [
+        26,
+        100
+      ]
+    ],
+    "featurized_mean_abs_diff": 0.011548006907105446
+  },
+  {
+    "kind": "query",
+    "id": "a1on2dQfP4",
+    "frames_equal": true,
+    "bit_identical_pose": false,
+    "mean_abs_pose_xy_diff": 0.003750371979549527,
+    "hand_detection_agreement": 1.0,
+    "featurized_shapes": [
+      [
+        43,
+        100
+      ],
+      [
+        43,
+        100
+      ]
+    ],
+    "featurized_mean_abs_diff": 0.0015012543881312013
+  },
+  {
+    "kind": "sentence",
+    "id": "Lt5GAA6MIuM_clip_26",
+    "frames_equal": true,
+    "bit_identical_pose": false,
+    "mean_abs_pose_xy_diff": 0.007683726027607918,
+    "hand_detection_agreement": 0.9658119658119658,
+    "featurized_shapes": [
+      [
+        117,
+        100
+      ],
+      [
+        117,
+        100
+      ]
+    ],
+    "featurized_mean_abs_diff": 0.028591932728886604
+  },
+  {
+    "kind": "sentence",
+    "id": "-8tmH7kTQEs_clip_17",
+    "frames_equal": true,
+    "bit_identical_pose": false,
+    "mean_abs_pose_xy_diff": 0.004254788625985384,
+    "hand_detection_agreement": 1.0,
+    "featurized_shapes": [
+      [
+        73,
+        100
+      ],
+      [
+        73,
+        100
+      ]
+    ],
+    "featurized_mean_abs_diff": 0.02357606589794159
+  }
+]

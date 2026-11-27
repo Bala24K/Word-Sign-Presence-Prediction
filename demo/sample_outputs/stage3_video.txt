@@ -1,0 +1,53 @@
+
+====================================================================================================
+STAGE 3 · query video BCg3zE796A
+====================================================================================================
+[1] file C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_query_videos\train_query_videos\BCg3zE796A.mp4
+    OpenCV: 25.00 fps, 98 frames, 3.92 s, 300 x 300 pixels
+[2] MediaPipe Holistic (wpp.extract.extract_video, VIDEO mode, ~15 fps) ...
+    kept 59 of 98 frames (step = 25.0/15 = 1.67); stored fps = 15.0
+    arrays: pose (59, 33, 4) (x, y, z, visibility), left hand (59, 21, 3), right hand (59, 21, 3), face subset (59, 27, 3)
+    detected in: pose 100%, left hand 32%, right hand 51% of kept frames (NaN = not detected)
+[3] cached file used by all experiments: T = 59. Difference of the 7 body points the model uses, in frame widths: median 0.0028, 95th percentile 0.0142; hand detected / not detected agrees on 98% of frames.
+    (MediaPipe VIDEO mode tracks across frames, so re-extraction is close but not bit-identical; every experiment uses the cached file)
+[4] landmarks drawn on 6 sampled frames -> demo\visualizations\landmarks_query_BCg3zE796A.png
+[5] wpp.preprocess.featurize, step by step (FeatConfig defaults: normalize, hands_local, no face, no velocity)
+    5a active_range: keep frames 3..38 of 59  (idle frames with lowered hands removed)
+    5b pose interpolation: 0 of 36 frames had no pose and were filled
+    5c body frame: origin = shoulder midpoint (frame 0: [0.492 0.499]), unit = median shoulder width 0.422
+       frame 0, the 7 body points in shoulder units (x right, y down):
+       nose (-0.02, -0.59), L shoulder (+0.54, -0.03), R shoulder (-0.54, +0.03), L elbow (+0.77, +0.67), R elbow (-0.73, +0.77), L wrist (+0.84, +1.36), R wrist (-0.77, +1.48)
+    5d left hand: detected in 19/36 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5d right hand: detected in 30/36 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5e result: X has shape (36, 100) = (frames, 14 body + 42 left hand + 42 right hand + 2 flags); NaN anywhere: False
+       flags (last 2 columns) = 1 where the hand was really detected: left 53%, right 83% of frames
+
+====================================================================================================
+STAGE 3 · sentence video nXA9Qpj2z7E_clip_11
+====================================================================================================
+[1] file C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_sentence_videos\train_sentence_videos\nXA9Qpj2z7E_clip_11.mp4
+    OpenCV: 29.97 fps, 188 frames, 6.27 s, 300 x 300 pixels
+[2] MediaPipe Holistic (wpp.extract.extract_video, VIDEO mode, ~15 fps) ...
+    kept 94 of 188 frames (step = 30.0/15 = 2.00); stored fps = 15.0
+    arrays: pose (94, 33, 4) (x, y, z, visibility), left hand (94, 21, 3), right hand (94, 21, 3), face subset (94, 27, 3)
+    detected in: pose 100%, left hand 97%, right hand 93% of kept frames (NaN = not detected)
+[3] cached file used by all experiments: T = 94. Difference of the 7 body points the model uses, in frame widths: median 0.0013, 95th percentile 0.0082; hand detected / not detected agrees on 98% of frames.
+    (MediaPipe VIDEO mode tracks across frames, so re-extraction is close but not bit-identical; every experiment uses the cached file)
+[4] landmarks drawn on 6 sampled frames -> demo\visualizations\landmarks_sentence_nXA9Qpj2z7E_clip_11.png
+[5] wpp.preprocess.featurize, step by step (FeatConfig defaults: normalize, hands_local, no face, no velocity)
+    5a active_range: keep frames 0..93 of 94  (sentences are not trimmed)
+    5b pose interpolation: 0 of 94 frames had no pose and were filled
+    5c body frame: origin = shoulder midpoint (frame 0: [0.561 0.447]), unit = median shoulder width 0.309
+       frame 0, the 7 body points in shoulder units (x right, y down):
+       nose (+0.00, -0.54), L shoulder (+0.55, +0.01), R shoulder (-0.55, -0.01), L elbow (+0.85, +0.91), R elbow (-0.85, +0.78), L wrist (+0.33, +0.75), R wrist (-0.61, +0.57)
+    5d left hand: detected in 91/94 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5d right hand: detected in 87/94 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5e result: X has shape (94, 100) = (frames, 14 body + 42 left hand + 42 right hand + 2 flags); NaN anywhere: False
+       flags (last 2 columns) = 1 where the hand was really detected: left 97%, right 93% of frames
+
+====================================================================================================
+STAGE 3 · summary
+====================================================================================================
+query  : 59 sampled frames -> 36 after trimming -> X_q (36, 100)
+sentence: 94 sampled frames -> X_s (94, 100)
+The model never sees pixels: it sees these two matrices (standardised with training statistics).

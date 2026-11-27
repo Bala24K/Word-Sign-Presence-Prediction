@@ -1,0 +1,13 @@
+{
+  "a9_run": "A9p_sdtw_cos_snorm_pair",
+  "exemplar_runs": [
+    "B3_exemplar_det_euclid",
+    "B4_exemplar_det_cosine"
+  ],
+  "name": "F1_final_system",
+  "min_pos": 1,
+  "protocol": "pair",
+  "threshold": 0.5578381147540983,
+  "w_ex": 0.75,
+  "exemplar_run": "B3_exemplar_det_euclid"
+}

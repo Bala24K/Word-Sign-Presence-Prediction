@@ -1,0 +1,79 @@
+=== AUG_L3_none_s0 ()
+ep00 loss=0.7662 sel_auc=0.5210 sel_acc=0.5049 12.6s
+ep01 loss=0.7033 sel_auc=0.4948 sel_acc=0.5035 10.8s
+ep02 loss=0.6980 sel_auc=0.4880 sel_acc=0.4997 11.7s
+ep03 loss=0.6943 sel_auc=0.4795 sel_acc=0.4913 10.2s
+ep04 loss=0.6896 sel_auc=0.4723 sel_acc=0.4902 10.4s
+ep05 loss=0.6878 sel_auc=0.4893 sel_acc=0.4874 9.6s
+early stop
+[AUG_L3_none_s0] params=768781 thr=-0.225 DEV n=4239 acc=0.5343 f1=0.5758 P=0.5339 R=0.6250 auc=0.5289
+=== AUG_L3_zoom_s0 (--aug zoom)
+loaded raw landmarks of 8274 fit videos for augmentation in 20.4s; AugConfig(p_zoom=0.5, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.0, shear_max=0.2, p_crop=0.0, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7665 sel_auc=0.5113 sel_acc=0.5098 17.1s
+ep01 loss=0.7026 sel_auc=0.4954 sel_acc=0.5000 11.0s
+ep02 loss=0.6988 sel_auc=0.4932 sel_acc=0.4944 10.1s
+ep03 loss=0.6945 sel_auc=0.4848 sel_acc=0.4979 10.2s
+ep04 loss=0.6895 sel_auc=0.4853 sel_acc=0.4913 10.0s
+ep05 loss=0.6871 sel_auc=0.4890 sel_acc=0.4941 10.2s
+early stop
+[AUG_L3_zoom_s0] params=768781 thr=-0.223 DEV n=4239 acc=0.5265 f1=0.6350 P=0.5204 R=0.8144 auc=0.5313
+=== AUG_L3_shear_s0 (--aug shear)
+loaded raw landmarks of 8274 fit videos for augmentation in 13.6s; AugConfig(p_zoom=0.0, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.5, shear_max=0.2, p_crop=0.0, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7662 sel_auc=0.5162 sel_acc=0.5140 12.4s
+ep01 loss=0.7031 sel_auc=0.5061 sel_acc=0.5077 10.2s
+ep02 loss=0.6984 sel_auc=0.4836 sel_acc=0.4986 10.3s
+ep03 loss=0.6946 sel_auc=0.4754 sel_acc=0.4776 10.2s
+ep04 loss=0.6897 sel_auc=0.4768 sel_acc=0.4825 11.1s
+ep05 loss=0.6878 sel_auc=0.4815 sel_acc=0.4993 12.9s
+early stop
+[AUG_L3_shear_s0] params=768781 thr=-0.077 DEV n=4239 acc=0.5143 f1=0.5464 P=0.5177 R=0.5784 auc=0.5232
+=== AUG_L3_crop_s0 (--aug crop)
+loaded raw landmarks of 8274 fit videos for augmentation in 13.7s; AugConfig(p_zoom=0.0, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.0, shear_max=0.2, p_crop=0.5, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7666 sel_auc=0.5018 sel_acc=0.5024 12.5s
+ep01 loss=0.7032 sel_auc=0.4999 sel_acc=0.5017 10.6s
+ep02 loss=0.6978 sel_auc=0.4960 sel_acc=0.4983 10.3s
+ep03 loss=0.6945 sel_auc=0.4855 sel_acc=0.4916 11.6s
+ep04 loss=0.6898 sel_auc=0.4889 sel_acc=0.4972 12.9s
+ep05 loss=0.6874 sel_auc=0.4897 sel_acc=0.4934 12.9s
+early stop
+[AUG_L3_crop_s0] params=768781 thr=-0.229 DEV n=4239 acc=0.5195 f1=0.6628 P=0.5137 R=0.9338 auc=0.5249
+=== AUG_L3_zoom_shear_s0 (--aug zoom shear)
+loaded raw landmarks of 8274 fit videos for augmentation in 17.4s; AugConfig(p_zoom=0.5, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.5, shear_max=0.2, p_crop=0.0, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7661 sel_auc=0.5128 sel_acc=0.5080 14.9s
+ep01 loss=0.7034 sel_auc=0.4989 sel_acc=0.5066 12.4s
+ep02 loss=0.6978 sel_auc=0.4785 sel_acc=0.4962 13.3s
+ep03 loss=0.6942 sel_auc=0.4763 sel_acc=0.4780 13.1s
+ep04 loss=0.6897 sel_auc=0.5033 sel_acc=0.5000 12.4s
+ep05 loss=0.6872 sel_auc=0.4831 sel_acc=0.4934 12.5s
+early stop
+[AUG_L3_zoom_shear_s0] params=768781 thr=0.072 DEV n=4239 acc=0.5169 f1=0.4182 P=0.5349 R=0.3433 auc=0.5282
+=== AUG_L3_zoom_crop_s0 (--aug zoom crop)
+loaded raw landmarks of 8274 fit videos for augmentation in 12.7s; AugConfig(p_zoom=0.5, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.0, shear_max=0.2, p_crop=0.5, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7672 sel_auc=0.5137 sel_acc=0.5108 13.7s
+ep01 loss=0.7033 sel_auc=0.5013 sel_acc=0.5045 10.6s
+ep02 loss=0.6983 sel_auc=0.4873 sel_acc=0.5007 10.3s
+ep03 loss=0.6940 sel_auc=0.4856 sel_acc=0.4895 10.5s
+ep04 loss=0.6905 sel_auc=0.4920 sel_acc=0.4902 10.5s
+ep05 loss=0.6880 sel_auc=0.4827 sel_acc=0.4937 10.6s
+early stop
+[AUG_L3_zoom_crop_s0] params=768781 thr=-0.322 DEV n=4239 acc=0.5202 f1=0.6487 P=0.5151 R=0.8759 auc=0.5269
+=== AUG_L3_shear_crop_s0 (--aug shear crop)
+loaded raw landmarks of 8274 fit videos for augmentation in 13.1s; AugConfig(p_zoom=0.0, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.5, shear_max=0.2, p_crop=0.5, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7669 sel_auc=0.5141 sel_acc=0.5094 12.6s
+ep01 loss=0.7031 sel_auc=0.4889 sel_acc=0.5049 10.5s
+ep02 loss=0.6986 sel_auc=0.4813 sel_acc=0.4930 10.6s
+ep03 loss=0.6942 sel_auc=0.4777 sel_acc=0.4906 10.2s
+ep04 loss=0.6895 sel_auc=0.4860 sel_acc=0.4951 10.2s
+ep05 loss=0.6874 sel_auc=0.4847 sel_acc=0.4878 10.4s
+early stop
+[AUG_L3_shear_crop_s0] params=768781 thr=-0.331 DEV n=4239 acc=0.5180 f1=0.6533 P=0.5135 R=0.8979 auc=0.5278
+=== AUG_L3_zoom_shear_crop_s0 (--aug zoom shear crop)
+loaded raw landmarks of 8274 fit videos for augmentation in 12.5s; AugConfig(p_zoom=0.5, zoom_range=(1.0, 1.3), zoom_jitter=0.05, p_shear=0.5, shear_max=0.2, p_crop=0.5, crop_max=0.15, crop_mode='resize', crop_protect=True, protect_quantile=0.02, protect_margin=0.02, hand_oof_max=0.3)
+ep00 loss=0.7672 sel_auc=0.5164 sel_acc=0.5126 12.5s
+ep01 loss=0.7028 sel_auc=0.4872 sel_acc=0.4979 11.0s
+ep02 loss=0.6984 sel_auc=0.4818 sel_acc=0.4920 10.6s
+ep03 loss=0.6946 sel_auc=0.4777 sel_acc=0.4867 10.8s
+ep04 loss=0.6902 sel_auc=0.4812 sel_acc=0.4948 10.8s
+ep05 loss=0.6878 sel_auc=0.4947 sel_acc=0.4983 10.5s
+early stop
+[AUG_L3_zoom_shear_crop_s0] params=768781 thr=-0.044 DEV n=4239 acc=0.5258 f1=0.5131 P=0.5338 R=0.4939 auc=0.5306

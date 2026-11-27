@@ -1,0 +1,19 @@
+{
+  "n": 80,
+  "mean": {
+    "orig_lh": 0.3361,
+    "orig_rh": 0.4545,
+    "orig_any": 0.5037,
+    "up2_lh": 0.3342,
+    "up2_rh": 0.4493,
+    "up2_any": 0.5005,
+    "signer600_lh": 0.3342,
+    "signer600_rh": 0.4493,
+    "signer600_any": 0.5005,
+    "cache_lh": 0.3349,
+    "cache_rh": 0.4575,
+    "signer600_wrist_gap_median": 0.03
+  },
+  "videos_better_signer600_vs_orig": 10,
+  "videos_worse_signer600_vs_orig": 21
+}

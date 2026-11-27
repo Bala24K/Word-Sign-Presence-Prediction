@@ -1,0 +1,28 @@
+
+====================================================================================================
+STAGE 7 · live prediction  query RDzJd8q6Ze  sentence Lt5GAA6MIuM_clip_26  (val row 0)  system alldata  device cpu
+====================================================================================================
+[1] cached features (the same files used by training and evaluation)
+    query 26 frames (~1.7 s), sentence 117 frames (~7.8 s), 100 numbers per frame
+    no label for this pair (val/test or a new pair): the prediction cannot be checked against ground truth
+
+[2] per model: sigma in 4 views -> handedness score;  [3] z-score with the model's own sel statistics
+    ALL_P1_s0_e40    plain +0.501 mirror +0.451 q-mirr +0.029 s-mirr -0.122 | same-hand +0.476 swapped -0.046 -> +0.476 | z -0.31
+    ALL_P1_s1_e40    plain +0.452 mirror +0.531 q-mirr +0.080 s-mirr +0.052 | same-hand +0.491 swapped +0.066 -> +0.491 | z -0.16
+    ALL_P1_s2_e40    plain +0.270 mirror +0.451 q-mirr -0.070 s-mirr +0.075 | same-hand +0.361 swapped +0.003 -> +0.361 | z -0.57
+    ALL_P1_s3_e40    plain +0.231 mirror +0.209 q-mirr -0.158 s-mirr -0.049 | same-hand +0.220 swapped -0.104 -> +0.220 | z -1.20
+    ensemble P1 = mean of z = -0.562
+
+[4] learned-space exemplars: 8 positive + 8 negative training sentences of this query (label pool: fit+sel+dev; never this sentence or its broadcast)
+    lex (z-scored, mean over models) = -0.558
+
+====================================================================================================
+RESULT:  ABSENT   (fused score 0.2955 vs threshold 0.4368: rate-matched threshold of the val split)
+====================================================================================================
+  percentiles vs the 2,501 sel pairs: P1 0.309, exemplars 0.256  ->  fused = 0.75*P1 + 0.25*lex = 0.2955
+  without exemplars the fused score would be 0.3087 -> ABSENT; (model 1: plain-view sigma +0.501; the handedness score above combines all four views)
+  how to read the score: among fold-0 dev pairs (held out from the 4seed models) with a fused score in [0.2, 0.3), 28% were truly present (n = 495). (reference from the 4seed system; the all-data system has no held-out calibration)
+  the score is a ranking percentile, not a calibrated probability; near the threshold the decision is uncertain.
+  saved candidate file: score 0.2947, is_present 0 -> |difference| 0.0008 (same decision)
+
+figure -> demo\visualizations\prediction_alldata_Lt5GAA6MIuM_clip_26_RDzJd8q6Ze.png

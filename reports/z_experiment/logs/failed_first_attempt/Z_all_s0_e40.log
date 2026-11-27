@@ -1,0 +1,26 @@
+[Z_all_s0_e40] protocol=pair fit=17857 sel=2501 dev=5034
+featurized 9267 videos in 27s
+Traceback (most recent call last):
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py", line 250, in <module>
+    main()
+    ~~~~^^
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py", line 196, in main
+    for q, ql, s, sl, y, sids, qids in dl:
+                                       ^^
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 741, in __next__
+    data = self._next_data()
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 801, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\.venv\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py", line 60, in __getitem__
+    q, s = mirror(q), mirror(s)
+           ~~~~~~^^^
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_model.py", line 49, in mirror
+    out = np.concatenate([out, mirror(x[:, D0:])], 1)
+                               ~~~~~~^^^^^^^^^^^
+  File "C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_model.py", line 44, in mirror
+    lh = base[:, 14:56].reshape(-1, 21, 2).copy(); rh = base[:, 56:98].reshape(-1, 21, 2).copy()
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+ValueError: cannot reshape array of size 1190 into shape (21,2)

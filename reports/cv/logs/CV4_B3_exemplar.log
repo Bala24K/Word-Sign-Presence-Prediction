@@ -1,0 +1,2 @@
+available labeled pairs 25392: fit=17700 sel=2473 dev=5219
+[CV4_B3_exemplar] DEV n=5219 acc=0.5804 f1=0.5430 auc=0.5974 | with-pos-ex (0.97) acc=0.5887 auc=0.6076 | sel_auc=0.6134 440s

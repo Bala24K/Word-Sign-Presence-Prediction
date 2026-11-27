@@ -1,0 +1,15 @@
+{
+  "name": "probe_exemplar",
+  "protocol": "pair",
+  "W": 12,
+  "stride": 4,
+  "cohort": 64,
+  "max_ex": 8,
+  "no_neg": false,
+  "velocity": false,
+  "predict": [],
+  "seed": 0,
+  "threshold": 0.4141891747713089,
+  "runtime_s": 114.34959506988525,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2"
+}

@@ -1,0 +1,18 @@
+  S1_lr group 0: train rows 9497 test rows 5381
+  S1_lr group 1: train rows 10958 test rows 4605
+  S1_lr group 2: train rows 9553 test rows 5546
+  S1_lr group 3: train rows 10015 test rows 5172
+  S1_lr group 4: train rows 10897 test rows 4688
+S1_lr: acc=0.7147 delta={'point': 0.00015752993068673948, 'ci95_by_query': [-0.0024917636170056546, 0.0028033821297746547]}
+  S2_mlp group 0: train rows 9497 test rows 5381
+  S2_mlp group 1: train rows 10958 test rows 4605
+  S2_mlp group 2: train rows 9553 test rows 5546
+  S2_mlp group 3: train rows 10015 test rows 5172
+  S2_mlp group 4: train rows 10897 test rows 4688
+S2_mlp: acc=0.7189 delta={'point': 0.004332073093887834, 'ci95_by_query': [0.00032019790366652424, 0.008413862576360941]}
+  S3_mlp group 0: train rows 9497 test rows 5381
+  S3_mlp group 1: train rows 10958 test rows 4605
+  S3_mlp group 2: train rows 9553 test rows 5546
+  S3_mlp group 3: train rows 10015 test rows 5172
+  S3_mlp group 4: train rows 10897 test rows 4688
+S3_mlp: acc=0.7214 delta={'point': 0.006852551984877109, 'ci95_by_query': [0.001517725521168328, 0.012581916092075759]}

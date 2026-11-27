@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "query",
+    "id": "BCg3zE796A",
+    "sampled_frame": 17,
+    "source_frame": 29,
+    "time_s": 1.16,
+    "detected_counts": {
+      "pose": 33,
+      "left_hand": 21,
+      "right_hand": 21,
+      "face": 478
+    },
+    "cache_check": {
+      "frame": 17,
+      "cached_T": 59,
+      "pose_max_abs_diff_vs_cache": 0.007908821105957031,
+      "left_hand_max_abs_diff_vs_cache": 0.020573139190673828,
+      "right_hand_max_abs_diff_vs_cache": 0.006822347640991211
+    }
+  },
+  {
+    "kind": "sentence",
+    "id": "nXA9Qpj2z7E_clip_11",
+    "sampled_frame": 66,
+    "source_frame": 132,
+    "time_s": 4.4,
+    "detected_counts": {
+      "pose": 33,
+      "left_hand": 21,
+      "right_hand": 21,
+      "face": 478
+    },
+    "cache_check": {
+      "frame": 66,
+      "cached_T": 94,
+      "pose_max_abs_diff_vs_cache": 0.004930853843688965,
+      "left_hand_max_abs_diff_vs_cache": 0.007479548454284668,
+      "right_hand_max_abs_diff_vs_cache": 0.0012404322624206543
+    }
+  }
+]

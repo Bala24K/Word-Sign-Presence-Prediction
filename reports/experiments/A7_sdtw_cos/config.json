@@ -1,0 +1,24 @@
+{
+  "name": "A7_sdtw_cos",
+  "method": "sdtw",
+  "metric": "cosine",
+  "norm": "none",
+  "cohort": 100,
+  "protocol": "qgroup",
+  "raw": false,
+  "no_trim": false,
+  "velocity": false,
+  "face": false,
+  "hand_weight": 1.0,
+  "max_pairs": 0,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "threshold": -0.6714678406715393,
+  "feature_dim": 100,
+  "match_ms_per_pair": 1.2147340508218405,
+  "runtime_s": 35.958839416503906
+}

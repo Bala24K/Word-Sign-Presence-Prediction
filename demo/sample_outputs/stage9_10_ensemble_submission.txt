@@ -1,0 +1,48 @@
+
+>>> stage 9: python demo\scripts\ensemble_and_submission.py 
+
+
+====================================================================================================
+STAGE 9 · ensemble and fusion (4seed: P1b_pair_s0_e40, P1b_pair_s1_e40, X1_pair_s2_e40, X1_pair_s3_e40)
+====================================================================================================
+[1] fusion weights were chosen on the sel fold by AUC (fuse_candidates.py); top of the selection table:
+    old 0.00  P1 0.75  lex 0.25  -> sel AUC 0.8103
+    old 0.25  P1 0.75  lex 0.00  -> sel AUC 0.8090
+    old 0.25  P1 0.50  lex 0.25  -> sel AUC 0.8087
+    old 0.00  P1 1.00  lex 0.00  -> sel AUC 0.8064
+    -> the old SDTW/exemplar system gets weight 0: once the network is trained, it adds no information on sel (same choice in all 5 CV folds).
+
+[2] seed ensemble for the first 3 val pairs: z_k = (sigma_k - mean_k(sel)) / sd_k(sel), P1 = mean_k z_k
+       Lt5GAA6MIuM_clip_26 / RDzJd8q6Ze: sigma +0.617 +0.641 +0.442 +0.542 -> z +0.24 +0.32 -0.57 -0.14 -> P1 -0.037
+        g4GfKC7z-2M_clip_3 / dcELnU8MqZ: sigma +0.620 +0.670 +0.623 +0.684 -> z +0.26 +0.52 +0.57 +0.73 -> P1 +0.518
+        _kqmrJJkawM_clip_5 / IICUpwCQT6: sigma +0.975 +0.989 +0.945 +0.983 -> z +2.49 +2.62 +2.59 +2.56 -> P1 +2.566
+    why z-score first? each model's scores live on a slightly different scale; fixed sel statistics put them on one scale without letting a pair's score depend on the other pairs being scored.
+
+====================================================================================================
+STAGE 10 · predictions and submission files (written only to demo/sample_outputs/)
+====================================================================================================
+[3] val: first 3 pairs  (P1 and lex percentiles vs sel, fused = 0.75*P1 + 0.25*lex)
+    P1 -0.037 -> 0.472;  lex -0.188 -> 0.440;  fused 0.4642 >= 0.4780?  -> 0
+    P1 +0.518 -> 0.748;  lex +0.049 -> 0.643;  fused 0.7218 >= 0.4780?  -> 1
+    P1 +2.566 -> 1.000;  lex +2.688 -> 0.975;  fused 0.9936 >= 0.4780?  -> 1
+    pairs without any exemplar use the P1 percentile alone: 25 of 1413
+
+[4] val: 1413 official rows, 1413 unique pairs scored; threshold 0.4780 (sel-calibrated threshold from fusion_CANDIDATE_P1_4seed.json)
+    validate_submission: OK | columns ['sentence_id', 'query_id', 'is_present'] | rows 1413 | values [0, 1] | predicted positive rate 0.532
+    wrote demo\sample_outputs\demo_submission_val_4seed.csv; byte-identical to the official submission_val_CANDIDATE_P1_4seed.csv: True
+    agreement with submission_val_FINAL.csv                  : 61.0%
+    agreement with submission_val_CANDIDATE_P1.csv           : 90.5%
+    agreement with submission_val_CANDIDATE_P1_ALLDATA_4seed.csv: 87.0%
+
+[4] test: 1413 official rows, 1412 unique pairs scored; threshold 0.4780 (sel-calibrated threshold from fusion_CANDIDATE_P1_4seed.json)
+    duplicate row in the official CSV (kept in place; both copies get the same prediction):
+              sentence_id    query_id  is_present
+400   u0z0W0CssbQ_clip_16  Ez6ONNZgfC           0
+1101  u0z0W0CssbQ_clip_16  Ez6ONNZgfC           0
+    validate_submission: OK | columns ['sentence_id', 'query_id', 'is_present'] | rows 1413 | values [0, 1] | predicted positive rate 0.517
+    wrote demo\sample_outputs\demo_submission_test_4seed.csv; byte-identical to the official submission_test_CANDIDATE_P1_4seed.csv: True
+    agreement with submission_test_FINAL.csv                 : 61.0%
+    agreement with submission_test_CANDIDATE_P1.csv          : 92.1%
+    agreement with submission_test_CANDIDATE_P1_ALLDATA_4seed.csv: 85.8%
+
+Agreement only says how often two systems give the same answer; it is NOT accuracy (val/test labels are hidden).

@@ -1,0 +1,75 @@
+[CV1_P1_s0_e40] protocol=pair_cv1 fit=17896 sel=2500 dev=4996
+featurized 9267 videos in 132s
+C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py:198: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  sb += lb.item() * len(y); sn += float(ln) * len(y); n += len(y)
+ep00 bce=0.6933 nce=2.5519 sel_auc=0.5023 68s
+ep01 bce=0.6936 nce=2.4089 sel_auc=0.5420 59s
+ep02 bce=0.6935 nce=2.3364 sel_auc=0.5649 57s
+ep03 bce=0.6934 nce=2.2933 sel_auc=0.5538 57s
+ep04 bce=0.6932 nce=2.2814 sel_auc=0.5565 57s
+ep05 bce=0.6932 nce=2.2360 sel_auc=0.5439 56s
+ep06 bce=0.6931 nce=2.2290 sel_auc=0.5494 58s
+ep07 bce=0.6931 nce=2.1954 sel_auc=0.5573 55s
+ep08 bce=0.6928 nce=2.1735 sel_auc=0.5617 55s
+ep09 bce=0.6914 nce=2.1282 sel_auc=0.5768 56s
+ep10 bce=0.6805 nce=2.0965 sel_auc=0.5929 55s
+ep11 bce=0.6723 nce=2.0617 sel_auc=0.6054 52s
+ep12 bce=0.6678 nce=2.0274 sel_auc=0.6122 47s
+ep13 bce=0.6596 nce=1.9759 sel_auc=0.6231 48s
+ep14 bce=0.6548 nce=1.9616 sel_auc=0.6340 48s
+ep15 bce=0.6478 nce=1.9228 sel_auc=0.6437 48s
+ep16 bce=0.6412 nce=1.8762 sel_auc=0.6554 55s
+ep17 bce=0.6322 nce=1.8407 sel_auc=0.6679 55s
+ep18 bce=0.6257 nce=1.7928 sel_auc=0.6779 54s
+ep19 bce=0.6149 nce=1.7534 sel_auc=0.6885 49s
+ep20 bce=0.6059 nce=1.7126 sel_auc=0.6994 48s
+ep21 bce=0.5972 nce=1.6768 sel_auc=0.7072 47s
+ep22 bce=0.5867 nce=1.6307 sel_auc=0.7160 48s
+ep23 bce=0.5764 nce=1.5880 sel_auc=0.7219 48s
+ep24 bce=0.5684 nce=1.5460 sel_auc=0.7295 49s
+ep25 bce=0.5559 nce=1.4960 sel_auc=0.7351 51s
+ep26 bce=0.5467 nce=1.4663 sel_auc=0.7409 57s
+ep27 bce=0.5352 nce=1.4270 sel_auc=0.7445 48s
+ep28 bce=0.5257 nce=1.3824 sel_auc=0.7497 48s
+ep29 bce=0.5140 nce=1.3594 sel_auc=0.7547 47s
+ep30 bce=0.5072 nce=1.3407 sel_auc=0.7580 49s
+ep31 bce=0.5010 nce=1.2994 sel_auc=0.7597 51s
+ep32 bce=0.4926 nce=1.2754 sel_auc=0.7607 49s
+ep33 bce=0.4857 nce=1.2589 sel_auc=0.7631 49s
+ep34 bce=0.4805 nce=1.2371 sel_auc=0.7642 47s
+ep35 bce=0.4781 nce=1.2346 sel_auc=0.7654 49s
+ep36 bce=0.4757 nce=1.2272 sel_auc=0.7660 51s
+ep37 bce=0.4731 nce=1.2134 sel_auc=0.7665 50s
+ep38 bce=0.4695 nce=1.2305 sel_auc=0.7667 51s
+ep39 bce=0.4692 nce=1.2232 sel_auc=0.7669 52s
+[CV1_P1_s0_e40] params=3952643 best_sel_auc=0.7669 thr=-0.239 | DEV n=4996 acc=0.6827 macroF1=0.6809 auc=0.7665 | fit auc=0.9062 | 2217s
+head   sel_auc=0.7669 | dev acc=0.6827 auc=0.7665 macroF1=0.6809
+sigma  sel_auc=0.7716 | dev acc=0.6890 auc=0.7707 macroF1=0.6867
+align  sel_auc=0.7705 | dev acc=0.6930 auc=0.7678 macroF1=0.6920
+sigma_handmax sel_auc=0.8015 | dev acc=0.7070 auc=0.7912 macroF1=0.7069
+sigma_4view sel_auc=0.7827 | dev acc=0.6954 auc=0.7774 macroF1=0.6952
+align_handmax sel_auc=0.7980 | dev acc=0.7056 auc=0.7884 macroF1=0.7048
+align_4view sel_auc=0.7814 | dev acc=0.6936 auc=0.7755 macroF1=0.6932
+head_tta sel_auc=0.7911 | dev acc=0.6974 auc=0.7822 macroF1=0.6970
+sigma_tta sel_auc=0.7981 | dev acc=0.7036 auc=0.7876 macroF1=0.7035
+align_tta sel_auc=0.7946 | dev acc=0.6964 auc=0.7851 macroF1=0.6956
+selected on sel: sigma_handmax
+plain  sel: eligible 0.968  AUC(eligible) 0.7179
+plain  dev: eligible 0.978  AUC(eligible) 0.7453
+mirror sel: eligible 0.968  AUC(eligible) 0.7381
+mirror dev: eligible 0.978  AUC(eligible) 0.7469
+{
+  "sel": {
+    "eligible": 0.968,
+    "auc_lex_plain": 0.7178967867575462,
+    "auc_lex_mirror": 0.7381451681784793,
+    "auc_lex_tta": 0.7467671125232751
+  },
+  "dev": {
+    "eligible": 0.978382706164932,
+    "auc_lex_plain": 0.7452876743500586,
+    "auc_lex_mirror": 0.7468901055278765,
+    "auc_lex_tta": 0.7622707972962263
+  }
+}

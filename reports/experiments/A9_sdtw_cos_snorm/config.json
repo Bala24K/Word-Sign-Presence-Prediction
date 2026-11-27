@@ -1,0 +1,24 @@
+{
+  "name": "A9_sdtw_cos_snorm",
+  "method": "sdtw",
+  "metric": "cosine",
+  "norm": "snorm",
+  "cohort": 50,
+  "protocol": "qgroup",
+  "raw": false,
+  "no_trim": false,
+  "velocity": false,
+  "face": false,
+  "hand_weight": 1.0,
+  "max_pairs": 0,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "threshold": 0.34167033433914185,
+  "feature_dim": 100,
+  "match_ms_per_pair": 1.311111656354974,
+  "runtime_s": 983.7819359302521
+}

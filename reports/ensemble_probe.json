@@ -1,0 +1,9 @@
+{
+  "protocol": "pair",
+  "dev_n": 5034,
+  "score_correlation": 0.07879577673517364,
+  "auc_a9p": 0.5724368360274402,
+  "auc_b2": 0.5980253389964961,
+  "auc_rank_average": 0.612427174656899,
+  "note": "untuned, no threshold; AUC only"
+}

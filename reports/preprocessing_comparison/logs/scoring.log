@@ -1,0 +1,24 @@
+P1b_pair_s0_e40: scored 8 variants
+P1b_pair_s1_e40: scored 8 variants
+X1_pair_s2_e40: scored 8 variants
+X1_pair_s3_e40: scored 8 variants
+{
+  "n": 622,
+  "max_abs_fused_diff": 0.0005997600959616323,
+  "max_abs_p1z_diff": 0.001006318814816498,
+  "decision_agreement": 1.0,
+  "threshold": 0.4780425329868053,
+  "device": "cuda",
+  "inference_sec_per_variant_4_models": {
+    "B_cache": 9.91,
+    "B_orig": 8.33,
+    "A_notrim": 9.1,
+    "R_reenc": 8.4,
+    "C_crop": 8.37,
+    "D_mirror": 9.32,
+    "E_slow": 9.51,
+    "F_fast": 8.85
+  },
+  "n_pairs": 622,
+  "n_exemplar_sentences_embedded": 2155
+}

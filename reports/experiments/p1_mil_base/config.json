@@ -1,0 +1,25 @@
+{
+  "name": "p1_mil_base",
+  "protocol": "pair",
+  "arch": "mil",
+  "no_qvideo": false,
+  "heads": [
+    "simcnn"
+  ],
+  "d": 128,
+  "layers": 4,
+  "dropout": 0.1,
+  "epochs": 30,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.01,
+  "patience": 5,
+  "velocity": false,
+  "no_aug": false,
+  "overfit": 0,
+  "predict": [],
+  "seed": 0,
+  "threshold": 0.6421728134155273,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "runtime_s": 277.81106662750244
+}

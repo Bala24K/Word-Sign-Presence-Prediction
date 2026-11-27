@@ -1,0 +1,18 @@
+{
+  "name": "CV1_B3_exemplar",
+  "protocol": "pair_cv1",
+  "W": 12,
+  "stride": 4,
+  "cohort": 64,
+  "max_ex": 8,
+  "metric": "euclid",
+  "no_neg": false,
+  "exclude_same_source": true,
+  "pair_seeded": true,
+  "velocity": false,
+  "predict": [],
+  "seed": 0,
+  "threshold": 0.054953694343566895,
+  "runtime_s": 577.8897423744202,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2"
+}

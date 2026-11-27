@@ -1,0 +1,28 @@
+
+====================================================================================================
+STAGE 7 · live prediction  query BCg3zE796A  sentence QZBfmttsurc_clip_15  (IDs)  system 4seed  device cpu
+====================================================================================================
+[1] cached features (the same files used by training and evaluation)
+    query 35 frames (~2.3 s), sentence 52 frames (~3.5 s), 100 numbers per frame
+    this is a LABELLED training pair (true is_present = 0, pair fold 'dev'). Held out from these models (fold-0 dev).
+
+[2] per model: sigma in 4 views -> handedness score;  [3] z-score with the model's own sel statistics
+    P1b_pair_s0_e40  plain +0.313 mirror +0.168 q-mirr -0.112 s-mirr +0.069 | same-hand +0.240 swapped -0.022 -> +0.240 | z -2.13
+    P1b_pair_s1_e40  plain +0.170 mirror +0.328 q-mirr +0.163 s-mirr +0.014 | same-hand +0.249 swapped +0.088 -> +0.249 | z -2.27
+    X1_pair_s2_e40   plain +0.260 mirror +0.189 q-mirr +0.032 s-mirr +0.008 | same-hand +0.224 swapped +0.020 -> +0.224 | z -1.93
+    X1_pair_s3_e40   plain +0.210 mirror +0.214 q-mirr -0.144 s-mirr +0.040 | same-hand +0.212 swapped -0.052 -> +0.212 | z -2.16
+    ensemble P1 = mean of z = -2.123
+
+[4] learned-space exemplars: 8 positive + 8 negative training sentences of this query (label pool: fit+sel; never this sentence or its broadcast)
+    lex (z-scored, mean over models) = -1.372
+
+====================================================================================================
+RESULT:  ABSENT   (fused score 0.0199 vs threshold 0.4780: sel-calibrated threshold (max sel accuracy))
+====================================================================================================
+  percentiles vs the 2,501 sel pairs: P1 0.008, exemplars 0.055  ->  fused = 0.75*P1 + 0.25*lex = 0.0199
+  without exemplars the fused score would be 0.0084 -> ABSENT; (model 1: plain-view sigma +0.313; the handedness score above combines all four views)
+  how to read the score: among fold-0 dev pairs (held out from the 4seed models) with a fused score in [0.0, 0.1), 3% were truly present (n = 449).
+  the score is a ranking percentile, not a calibrated probability; near the threshold the decision is uncertain.
+  true label: 0  ->  correct
+
+figure -> demo\visualizations\prediction_4seed_QZBfmttsurc_clip_15_BCg3zE796A.png

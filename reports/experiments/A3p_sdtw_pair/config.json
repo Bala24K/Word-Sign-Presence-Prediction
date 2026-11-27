@@ -1,0 +1,24 @@
+{
+  "name": "A3p_sdtw_pair",
+  "method": "sdtw",
+  "metric": "euclid",
+  "norm": "none",
+  "cohort": 100,
+  "protocol": "pair",
+  "raw": false,
+  "no_trim": false,
+  "velocity": false,
+  "face": false,
+  "hand_weight": 1.0,
+  "max_pairs": 0,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "threshold": -1.3627331852912903,
+  "feature_dim": 100,
+  "match_ms_per_pair": 1.2996268649232727,
+  "runtime_s": 38.51052951812744
+}

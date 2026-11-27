@@ -1,0 +1,97 @@
+leakage check ok: dev queries seen in fit 0.000, dev sentences seen in fit 0.868
+fit=64 sel=64 dev=64 
+featurized 115 videos in 0.4s
+ep00 loss=2.3698 sel_auc=0.4457 sel_acc=0.4844 1.5s
+ep01 loss=2.2535 sel_auc=0.5298 sel_acc=0.4844 0.1s
+ep02 loss=1.6083 sel_auc=0.5239 sel_acc=0.4844 0.0s
+ep03 loss=0.9133 sel_auc=0.4868 sel_acc=0.5000 0.0s
+ep04 loss=0.7169 sel_auc=0.5543 sel_acc=0.5156 0.0s
+ep05 loss=0.6872 sel_auc=0.6373 sel_acc=0.5000 0.0s
+ep06 loss=0.6601 sel_auc=0.7067 sel_acc=0.5781 0.0s
+ep07 loss=0.6384 sel_auc=0.7243 sel_acc=0.6094 0.0s
+ep08 loss=0.5992 sel_auc=0.7478 sel_acc=0.6406 0.0s
+ep09 loss=0.5777 sel_auc=0.7791 sel_acc=0.6562 0.0s
+ep10 loss=0.5448 sel_auc=0.8084 sel_acc=0.7031 0.0s
+ep11 loss=0.5229 sel_auc=0.8456 sel_acc=0.7656 0.0s
+ep12 loss=0.4951 sel_auc=0.8749 sel_acc=0.7969 0.0s
+ep13 loss=0.4710 sel_auc=0.9062 sel_acc=0.8281 0.0s
+ep14 loss=0.4492 sel_auc=0.9228 sel_acc=0.8281 0.0s
+ep15 loss=0.4389 sel_auc=0.9306 sel_acc=0.8750 0.0s
+ep16 loss=0.4137 sel_auc=0.9355 sel_acc=0.9062 0.0s
+ep17 loss=0.4018 sel_auc=0.9404 sel_acc=0.8750 0.0s
+ep18 loss=0.3881 sel_auc=0.9413 sel_acc=0.8750 0.0s
+ep19 loss=0.3785 sel_auc=0.9453 sel_acc=0.9062 0.0s
+ep20 loss=0.3696 sel_auc=0.9453 sel_acc=0.9219 0.0s
+ep21 loss=0.3656 sel_auc=0.9453 sel_acc=0.9219 0.0s
+ep22 loss=0.3547 sel_auc=0.9453 sel_acc=0.9219 0.0s
+ep23 loss=0.3503 sel_auc=0.9492 sel_acc=0.9219 0.0s
+ep24 loss=0.3447 sel_auc=0.9521 sel_acc=0.9219 0.0s
+ep25 loss=0.3433 sel_auc=0.9589 sel_acc=0.9219 0.0s
+ep26 loss=0.3386 sel_auc=0.9629 sel_acc=0.9219 0.0s
+ep27 loss=0.3333 sel_auc=0.9658 sel_acc=0.9219 0.0s
+ep28 loss=0.3286 sel_auc=0.9677 sel_acc=0.9219 0.0s
+ep29 loss=0.3255 sel_auc=0.9687 sel_acc=0.9219 0.0s
+ep30 loss=0.3259 sel_auc=0.9687 sel_acc=0.9219 0.0s
+ep31 loss=0.3240 sel_auc=0.9697 sel_acc=0.9219 0.0s
+ep32 loss=0.3213 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep33 loss=0.3154 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep34 loss=0.3200 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep35 loss=0.3184 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep36 loss=0.3161 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep37 loss=0.3177 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep38 loss=0.3169 sel_auc=0.9717 sel_acc=0.9219 0.0s
+ep39 loss=0.3172 sel_auc=0.9717 sel_acc=0.9219 0.0s
+peak VRAM 120 MiB
+[L0_overfit64_mil] params=768781 thr=0.555 DEV n=64 acc=0.9531 f1=0.9492 P=1.0000 R=0.9032 auc=0.9717
+leakage check ok: dev queries seen in fit 0.000, dev sentences seen in fit 0.868
+fit=18295 sel=2858 dev=4239 val=1413 test=1413
+featurized 9329 videos in 25.7s
+ep00 loss=0.6934 sel_auc=0.5114 sel_acc=0.5021 19.6s
+ep01 loss=0.6933 sel_auc=0.5098 sel_acc=0.5066 17.4s
+ep02 loss=0.6927 sel_auc=0.5260 sel_acc=0.5182 16.3s
+ep03 loss=0.6921 sel_auc=0.5281 sel_acc=0.5203 16.0s
+ep04 loss=0.6896 sel_auc=0.5239 sel_acc=0.5192 16.0s
+ep05 loss=0.6875 sel_auc=0.5115 sel_acc=0.5241 15.5s
+ep06 loss=0.6840 sel_auc=0.5122 sel_acc=0.5031 16.2s
+ep07 loss=0.6833 sel_auc=0.5139 sel_acc=0.5133 15.8s
+ep08 loss=0.6800 sel_auc=0.5064 sel_acc=0.5084 15.8s
+early stop
+peak VRAM 540 MiB
+[L1_match_q] params=394050 thr=0.032 DEV n=4239 acc=0.5105 f1=0.5357 P=0.5148 R=0.5583 auc=0.5143
+leakage check ok: dev queries seen in fit 0.987, dev sentences seen in fit 0.868
+fit=17857 sel=2501 dev=5034 val=1413 test=1413
+featurized 9329 videos in 24.1s
+ep00 loss=0.7683 sel_auc=0.4977 sel_acc=0.5066 12.8s
+ep01 loss=0.7011 sel_auc=0.5038 sel_acc=0.4894 11.0s
+ep02 loss=0.6967 sel_auc=0.5048 sel_acc=0.4970 10.8s
+ep03 loss=0.6941 sel_auc=0.4950 sel_acc=0.4918 10.2s
+ep04 loss=0.6912 sel_auc=0.4973 sel_acc=0.4930 9.9s
+ep05 loss=0.6903 sel_auc=0.5051 sel_acc=0.5022 10.4s
+ep06 loss=0.6872 sel_auc=0.5122 sel_acc=0.4986 10.6s
+ep07 loss=0.6843 sel_auc=0.5166 sel_acc=0.4958 10.6s
+ep08 loss=0.6802 sel_auc=0.5111 sel_acc=0.5018 12.5s
+ep09 loss=0.6760 sel_auc=0.5145 sel_acc=0.5046 12.4s
+ep10 loss=0.6657 sel_auc=0.5236 sel_acc=0.5074 11.3s
+ep11 loss=0.6533 sel_auc=0.5310 sel_acc=0.5174 11.3s
+ep12 loss=0.6418 sel_auc=0.5252 sel_acc=0.5166 11.4s
+ep13 loss=0.6346 sel_auc=0.5384 sel_acc=0.5194 11.0s
+ep14 loss=0.6275 sel_auc=0.5366 sel_acc=0.5154 11.2s
+ep15 loss=0.6216 sel_auc=0.5407 sel_acc=0.5238 11.2s
+ep16 loss=0.6148 sel_auc=0.5436 sel_acc=0.5226 11.3s
+ep17 loss=0.6137 sel_auc=0.5431 sel_acc=0.5222 11.4s
+ep18 loss=0.6110 sel_auc=0.5444 sel_acc=0.5258 11.6s
+ep19 loss=0.6099 sel_auc=0.5443 sel_acc=0.5234 11.9s
+peak VRAM 150 MiB
+[L2_mil_pair] params=768781 thr=0.669 DEV n=5034 acc=0.5272 f1=0.5465 P=0.5305 R=0.5635 auc=0.5354
+leakage check ok: dev queries seen in fit 0.000, dev sentences seen in fit 0.868
+fit=18295 sel=2858 dev=4239 val=1413 test=1413
+featurized 9329 videos in 24.0s
+ep00 loss=0.7662 sel_auc=0.5210 sel_acc=0.5049 13.7s
+ep01 loss=0.7033 sel_auc=0.4948 sel_acc=0.5035 13.0s
+ep02 loss=0.6980 sel_auc=0.4880 sel_acc=0.4997 12.5s
+ep03 loss=0.6943 sel_auc=0.4795 sel_acc=0.4913 12.9s
+ep04 loss=0.6896 sel_auc=0.4723 sel_acc=0.4902 11.3s
+ep05 loss=0.6878 sel_auc=0.4893 sel_acc=0.4874 11.4s
+early stop
+peak VRAM 149 MiB
+[L3_mil_q] params=768781 thr=-0.225 DEV n=4239 acc=0.5343 f1=0.5758 P=0.5339 R=0.6250 auc=0.5289

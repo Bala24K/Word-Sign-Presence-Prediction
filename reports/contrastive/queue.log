@@ -1,0 +1,8 @@
+[P1a_pair_noNCE_s0] protocol=pair fit=17857 sel=2501 dev=5034
+[P1a_pair_noNCE_s0] params=3952643 best_sel_auc=0.5078 thr=0.008 | DEV n=5034 acc=0.4942 macroF1=0.4927 auc=0.4860 | fit auc=0.5145 | 697s
+head   sel_auc=0.5078 | dev acc=0.4942 auc=0.4860 macroF1=0.4927
+sigma  sel_auc=0.5325 | dev acc=0.5282 auc=0.5462 macroF1=0.5136
+align  sel_auc=0.5354 | dev acc=0.5352 auc=0.5506 macroF1=0.5350
+selected on sel: align
+vs_final_all_pairs_acc {'p1_acc': 0.5351609058402861, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': -0.07457717687743548, 'ci_auc': [np.float64(-0.09343420069765321), np.float64(-0.056154239476571735)], 'd_acc': -0.05615904898544788, 'ci_acc': [np.float64(-0.07419553187128514), np.float64(-0.0383275261324042)], 'n': 4879}

@@ -1,0 +1,24 @@
+{
+  "name": "A2p_sliding_pair",
+  "method": "sliding",
+  "metric": "euclid",
+  "norm": "none",
+  "cohort": 100,
+  "protocol": "pair",
+  "raw": false,
+  "no_trim": false,
+  "velocity": false,
+  "face": false,
+  "hand_weight": 1.0,
+  "max_pairs": 0,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "threshold": -1.423952548371657,
+  "feature_dim": 100,
+  "match_ms_per_pair": 1.5424750716252469,
+  "runtime_s": 45.08330583572388
+}

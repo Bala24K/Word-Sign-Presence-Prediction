@@ -1,0 +1,386 @@
+
+>>> stage 1: python demo\scripts\inspect_dataset.py 
+
+
+====================================================================================================
+STAGE 1-2 · dataset (src/wpp/data.py: CSV, load_split, video_index)
+====================================================================================================
+
+[train] data\raw\train\train_dataset_final.csv
+  columns      : ['sentence_id', 'query_id', 'is_present']
+  rows         : 25,432   unique (sentence, query) pairs: 25,392   exact duplicate rows: 40
+  unique videos: 1,410 queries, 7,857 sentences
+  labels       : 0 -> 12,716   1 -> 12,716   (pairs with conflicting duplicate labels: 0)
+  reuse        : a query video appears in 18.0 pairs on average, a sentence video in 3.2
+
+[val] data\raw\val\val_WPP.csv
+  columns      : ['sentence_id', 'query_id']
+  rows         : 1,413   unique (sentence, query) pairs: 1,413   exact duplicate rows: 0
+  unique videos: 576 queries, 1,258 sentences
+  labels       : NONE (hidden by the organisers) -> cannot be evaluated internally
+
+[test] data\raw\test\test_WPP.csv
+  columns      : ['sentence_id', 'query_id']
+  rows         : 1,413   unique (sentence, query) pairs: 1,412   exact duplicate rows: 1
+  unique videos: 555 queries, 1,266 sentences
+  labels       : NONE (hidden by the organisers) -> cannot be evaluated internally
+
+[val vs train] val queries seen in train: 99.6%; val sentences seen in train: 96.4%; val pairs that repeat a train pair: 0
+
+first 5 training rows (exactly as in the CSV):
+        sentence_id   query_id  is_present
+vHvDLQyGrNQ_clip_10 KUos8ipkeL           1
+ DiGgGp4poXs_clip_5 janSq5jj5i           0
+ kES_ZNjFKz8_clip_3 vEHaJ1KwJ0           0
+ MUmxy3Ds1CU_clip_5 rsBsrs30yK           0
+aWLbyUnJzS4_clip_20 IkCE662nTy           1
+
+====================================================================================================
+STAGE 1 · one real positive and one real negative pair for the SAME query sign (fold-0 dev pairs)
+====================================================================================================
+  clear_pos: query BCg3zE796A + sentence nXA9Qpj2z7E_clip_11  ->  is_present = 1
+             query file   : C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_query_videos\train_query_videos\BCg3zE796A.mp4
+             sentence file: C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_sentence_videos\train_sentence_videos\nXA9Qpj2z7E_clip_11.mp4
+  clear_neg: query BCg3zE796A + sentence QZBfmttsurc_clip_15  ->  is_present = 0
+             query file   : C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_query_videos\train_query_videos\BCg3zE796A.mp4
+             sentence file: C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_sentence_videos\train_sentence_videos\QZBfmttsurc_clip_15.mp4
+
+  query BCg3zE796A occurs in 143 training pairs: 62 positive, 81 negative
+  -> the label belongs to the PAIR, not to a video; the same query is 1 with some sentences and 0 with others.
+  -> the sentence ID prefix before '_clip_' is the source broadcast (used for same-source exclusion): nXA9Qpj2z7E
+
+>>> stage 3: python demo\scripts\inspect_video.py 
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795107799.823048   17188 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.832881   17188 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.835336   32904 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.835391   32216 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.835479    3828 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.845583   19204 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.845755   32216 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795107799.871605   32140 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+
+====================================================================================================
+STAGE 3 · query video BCg3zE796A
+====================================================================================================
+[1] file C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_query_videos\train_query_videos\BCg3zE796A.mp4
+    OpenCV: 25.00 fps, 98 frames, 3.92 s, 300 x 300 pixels
+[2] MediaPipe Holistic (wpp.extract.extract_video, VIDEO mode, ~15 fps) ...
+    kept 59 of 98 frames (step = 25.0/15 = 1.67); stored fps = 15.0
+    arrays: pose (59, 33, 4) (x, y, z, visibility), left hand (59, 21, 3), right hand (59, 21, 3), face subset (59, 27, 3)
+    detected in: pose 100%, left hand 32%, right hand 51% of kept frames (NaN = not detected)
+[3] cached file used by all experiments: T = 59. Difference of the 7 body points the model uses, in frame widths: median 0.0028, 95th percentile 0.0142; hand detected / not detected agrees on 98% of frames.
+    (MediaPipe VIDEO mode tracks across frames, so re-extraction is close but not bit-identical; every experiment uses the cached file)
+[4] landmarks drawn on 6 sampled frames -> demo\visualizations\landmarks_query_BCg3zE796A.png
+[5] wpp.preprocess.featurize, step by step (FeatConfig defaults: normalize, hands_local, no face, no velocity)
+    5a active_range: keep frames 3..38 of 59  (idle frames with lowered hands removed)
+    5b pose interpolation: 0 of 36 frames had no pose and were filled
+    5c body frame: origin = shoulder midpoint (frame 0: [0.492 0.499]), unit = median shoulder width 0.422
+       frame 0, the 7 body points in shoulder units (x right, y down):
+       nose (-0.02, -0.59), L shoulder (+0.54, -0.03), R shoulder (-0.54, +0.03), L elbow (+0.77, +0.67), R elbow (-0.73, +0.77), L wrist (+0.84, +1.36), R wrist (-0.77, +1.48)
+    5d left hand: detected in 19/36 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5d right hand: detected in 30/36 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5e result: X has shape (36, 100) = (frames, 14 body + 42 left hand + 42 right hand + 2 flags); NaN anywhere: False
+       flags (last 2 columns) = 1 where the hand was really detected: left 53%, right 83% of frames
+
+====================================================================================================
+STAGE 3 · sentence video nXA9Qpj2z7E_clip_11
+====================================================================================================
+[1] file C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\data\raw\train\train_sentence_videos\train_sentence_videos\nXA9Qpj2z7E_clip_11.mp4
+    OpenCV: 29.97 fps, 188 frames, 6.27 s, 300 x 300 pixels
+[2] MediaPipe Holistic (wpp.extract.extract_video, VIDEO mode, ~15 fps) ...
+    kept 94 of 188 frames (step = 30.0/15 = 2.00); stored fps = 15.0
+    arrays: pose (94, 33, 4) (x, y, z, visibility), left hand (94, 21, 3), right hand (94, 21, 3), face subset (94, 27, 3)
+    detected in: pose 100%, left hand 97%, right hand 93% of kept frames (NaN = not detected)
+[3] cached file used by all experiments: T = 94. Difference of the 7 body points the model uses, in frame widths: median 0.0013, 95th percentile 0.0082; hand detected / not detected agrees on 98% of frames.
+    (MediaPipe VIDEO mode tracks across frames, so re-extraction is close but not bit-identical; every experiment uses the cached file)
+[4] landmarks drawn on 6 sampled frames -> demo\visualizations\landmarks_sentence_nXA9Qpj2z7E_clip_11.png
+[5] wpp.preprocess.featurize, step by step (FeatConfig defaults: normalize, hands_local, no face, no velocity)
+    5a active_range: keep frames 0..93 of 94  (sentences are not trimmed)
+    5b pose interpolation: 0 of 94 frames had no pose and were filled
+    5c body frame: origin = shoulder midpoint (frame 0: [0.561 0.447]), unit = median shoulder width 0.309
+       frame 0, the 7 body points in shoulder units (x right, y down):
+       nose (+0.00, -0.54), L shoulder (+0.55, +0.01), R shoulder (-0.55, -0.01), L elbow (+0.85, +0.91), R elbow (-0.85, +0.78), L wrist (+0.33, +0.75), R wrist (-0.61, +0.57)
+    5d left hand: detected in 91/94 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5d right hand: detected in 87/94 frames; missing frames interpolated; then (point - wrist) / wrist-to-middle-knuckle length
+    5e result: X has shape (94, 100) = (frames, 14 body + 42 left hand + 42 right hand + 2 flags); NaN anywhere: False
+       flags (last 2 columns) = 1 where the hand was really detected: left 97%, right 93% of frames
+
+====================================================================================================
+STAGE 3 · summary
+====================================================================================================
+query  : 59 sampled frames -> 36 after trimming -> X_q (36, 100)
+sentence: 94 sampled frames -> X_s (94, 100)
+The model never sees pixels: it sees these two matrices (standardised with training statistics).
+
+>>> stage 4: python demo\scripts\inspect_features.py 
+
+
+====================================================================================================
+STAGE 4 · model input features (FeatureStore.get -> preprocess.featurize on the cached landmarks)
+====================================================================================================
+query    BCg3zE796A: X_q shape (35, 100)  (35 frames after idle trimming, ~2.3 s)
+sentence nXA9Qpj2z7E_clip_11: X_s shape (94, 100)  (94 frames, ~6.3 s)
+(the cached landmarks can trim a frame differently from a fresh re-extraction)
+lengths differ per video; the model pads a batch to the longest and masks the padding.
+
+  columns   0- 13  body: 7 points x (x, y), shoulder frame          query mean +0.080  sentence mean +0.107
+  columns  14- 55  left-hand shape: 21 x (x, y), wrist-relative     query mean -0.473  sentence mean -0.645
+  columns  56- 97  right-hand shape: 21 x (x, y), wrist-relative    query mean -0.023  sentence mean -0.288
+  columns  98- 98  left-hand flag                                   query mean +0.486  sentence mean +0.968
+  columns  99- 99  right-hand flag                                  query mean +0.857  sentence mean +0.947
+
+query frame 4 as 100 numbers (rounded):
+  body            : -0.03 -0.54 +0.51 -0.02 -0.51 +0.02 +0.89 +0.65 -0.90 +0.72 +0.57 +0.32 -0.54 +0.25
+  left-hand shape : +0.00 +0.00 -0.68 -0.28 -1.22 -0.63 -1.59 -0.80 -1.92 -0.90 -0.68 -1.25 -0.88 -1.74 ...
+  right-hand shape: +0.00 +0.00 +0.45 -0.23 +0.84 -0.51 +1.17 -0.66 +1.48 -0.75 +0.41 -1.08 +0.95 -1.08 ...
+  flags (L, R)    : 1 1
+
+missing left hand in query frame 0: flag = 0; its 42 shape values are interpolated from neighbours (first values +0.00 +0.00 -0.06 -0.41), or all 0 if the hand never appears in the video.
+left hand detected in 49% of query frames, right hand in 86%; sentence: 97% / 95%
+
+model input = (X - mean) / std with the statistics stored in the checkpoint (first 500 training sentences):
+  standardised sentence: mean -0.228, std 1.121 (roughly 0 and 1: the statistics come from other videos, so one video is not exactly standard)
+
+heatmap -> demo\visualizations\features_BCg3zE796A_nXA9Qpj2z7E_clip_11.png
+
+>>> stage 5: python demo\scripts\inspect_model.py 
+
+
+====================================================================================================
+STAGE 5 · P1b_pair_s0_e40: ContrastiveSpotter (src/wpp/contrastive.py)
+====================================================================================================
+  enc.stem                            91,648 parameters
+  enc.conv + conv_norm                41,728 parameters
+  enc.pos (position table)           131,072 parameters
+  enc.dom (domain table)                 512 parameters
+  enc.tf (4 Transformer layers)    3,159,040 parameters
+  enc.norm + enc.pool                    769 parameters
+  xattn (cross-attention)            263,168 parameters
+  head (MLP)                         264,705 parameters
+  sm_t (soft-max sharpness)                1   -> total 3,952,643 parameters; trained args: d=256, layers=4, epoch kept=best sel AUC (not stored)
+
+====================================================================================================
+pair 1: query BCg3zE796A + sentence nXA9Qpj2z7E_clip_11   (true label 1)
+====================================================================================================
+input (standardised): query 1x35x100, sentence 1x94x100
+[1] SHARED encoder on the query (domain 1):
+   stem (Linear 100->256, GELU, Linear 256->256) : 1x35x100 -> 1x35x256
+   + residual grouped Conv1d(k=5, groups=8), LayerNorm : 1x35x256   (each frame now sees t-2..t+2)
+   + learned position pos[:35] 35x256 + domain embedding dom[1] (query)
+   4-layer Transformer (self-attention, 8 heads) + LayerNorm : 1x35x256
+   z = h / ||h||  (unit-length frame embeddings) : 1x35x256;  ||z[0,0]|| = 1.000
+   attention pooling: weights w 1x35 (sum 1.000, largest on frame 26) -> v 1x256
+[2] the SAME encoder (same weights) on the sentence (domain 0):
+   stem (Linear 100->256, GELU, Linear 256->256) : 1x94x100 -> 1x94x256
+   + residual grouped Conv1d(k=5, groups=8), LayerNorm : 1x94x256   (each frame now sees t-2..t+2)
+   + learned position pos[:94] 94x256 + domain embedding dom[0] (sentence)
+   4-layer Transformer (self-attention, 8 heads) + LayerNorm : 1x94x256
+   z = h / ||h||  (unit-length frame embeddings) : 1x94x256;  ||z[0,0]|| = 1.000
+   attention pooling: weights w 1x94 (sum 1.000, largest on frame 74) -> v 1x256
+    check vs SpotEncoder.forward: max |difference| = 0.00e+00
+[3] cosine similarity map A = z_s · z_qᵀ : 1x94x35  (sentence frames x query frames; values +0.33 .. +0.91)
+[4] alignment trace a_t = soft-max over query frames (sharpness exp(sm_t) = 5.6) : 1x94; best frame 66
+[5] MIL pooling: window maxima for widths (1, 5, 9, 17, 33) = 0.839 0.835 0.824 0.761 0.719
+    + top-5 mean 0.835, mean 0.667, global max of A 0.909 -> 1x8
+[6] interaction: v_q cross-attends over z_s -> c 1x256; [c, v_q, c*v_q, c-v_q] -> head input 1x1032 = 8 + 4x256
+[7] head MLP -> logit +3.489 (p = sigmoid = 0.970); check vs model.forward: 0.00e+00
+[8] DECISION SCORE (used at inference) σ = max_t <z_s[t], v_q> = +0.882 at sentence frame 68 (~4.5 s)  — plain view only; Stage 7 adds mirror views, 4 models and exemplars
+
+====================================================================================================
+pair 2: query BCg3zE796A + sentence QZBfmttsurc_clip_15   (true label 0)
+====================================================================================================
+input (standardised): query 1x35x100, sentence 1x52x100
+[1] SHARED encoder on the query (domain 1):
+[2] the SAME encoder (same weights) on the sentence (domain 0):
+    check vs SpotEncoder.forward: max |difference| = 0.00e+00
+[3] cosine similarity map A = z_s · z_qᵀ : 1x52x35  (sentence frames x query frames; values +0.02 .. +0.38)
+[4] alignment trace a_t = soft-max over query frames (sharpness exp(sm_t) = 5.6) : 1x52; best frame 10
+[5] MIL pooling: window maxima for widths (1, 5, 9, 17, 33) = 0.294 0.260 0.258 0.250 0.250
+    + top-5 mean 0.281, mean 0.228, global max of A 0.380 -> 1x8
+[6] interaction: v_q cross-attends over z_s -> c 1x256; [c, v_q, c*v_q, c-v_q] -> head input 1x1032 = 8 + 4x256
+[7] head MLP -> logit -3.680 (p = sigmoid = 0.025); check vs model.forward: 0.00e+00
+[8] DECISION SCORE (used at inference) σ = max_t <z_s[t], v_q> = +0.313 at sentence frame 10 (~0.7 s)  — plain view only; Stage 7 adds mirror views, 4 models and exemplars
+
+figure -> demo\visualizations\model_similarity_maps.png
+
+>>> stage 6: python demo\scripts\loss_demo.py 
+
+
+====================================================================================================
+PART A (illustrative toy numbers, not experiment results)
+====================================================================================================
+BCE with label smoothing 0.1 (train_contrastive.py:198-199):  yt = y*(1-0.1) + 0.5*0.1;  loss = BCEwithLogits(logit, yt)
+  y=1 target 0.95  logit +3.0 -> p 0.953  loss by hand 0.1986  torch 0.1986
+  y=1 target 0.95  logit -1.0 -> p 0.269  loss by hand 1.2633  torch 1.2633
+  y=0 target 0.05  logit -2.0 -> p 0.119  loss by hand 0.2269  torch 0.2269
+  y=1 target 0.95  logit +0.0 -> p 0.500  loss by hand 0.6931  torch 0.6931
+  logit 0 (p = 0.5) gives ln 2 = 0.6931 for any label: the value a model that learns nothing stays at.
+
+MIL-NCE on 3 positive pairs with 3-d unit embeddings (wpp.contrastive.mil_nce, tau = 0.07):
+  sigma[i, j] = max over frames t of <z_s,i[t], v_j>   (rows = sentences, columns = queries)
+    +0.995  +0.577  +0.577
+    +0.577  +0.995  +0.577
+    +0.800  +0.577  +0.995
+  row loss (each sentence picks its query) 0.0242; column loss 0.0242; MIL-NCE = 0.5*(rows+cols) = 0.0242
+  project function mil_nce(...)            = 0.0242   (identical)
+  the diagonal (own query) is highest in every row; sigma[2,0] = 0.80 is a HARD NEGATIVE: sentence 2 has a frame
+  that resembles query 0, so the loss pushes that similarity down unless labels say the pair is also positive.
+  if training labels say (s2, q0) is ALSO a positive pair, that cell is masked: mil_nce = 0.0034
+  -> the loss no longer pushes a genuine match apart (contrastive.py lines 117-121).
+  if all similarities were equal (an untrained, uninformative space): mil_nce = 1.0986 = ln 3 = 1.0986
+  -> the contrastive analogue of BCE's ln 2: the loss starts at ln(#positives) and falls only when each sentence
+     becomes measurably closer to its own query (with ~16 positives per batch: ln 16 = 2.77; real logs below start at 2.5).
+
+Total loss per batch: loss = BCE + 0.3 * MIL-NCE (train_contrastive.py:201).
+
+====================================================================================================
+PART B (real logged training results, reports/experiments/<run>/metrics.json)
+====================================================================================================
+same model, same data, same seed, 30 epochs; only nce_weight differs (0.3 vs 0):
+  epoch |  with MIL-NCE: bce   nce   sel AUC |  BCE only: bce    sel AUC
+     1  |            0.6936 2.534  0.516  |        0.6936   0.508
+     5  |            0.6933 2.258  0.536  |        0.6933   0.497
+     9  |            0.6925 2.147  0.557  |        0.6932   0.496
+    10  |            0.6872 2.130  0.575  |        0.6932   0.506
+    13  |            0.6659 2.019  0.620  |        0.6932   0.489
+    17  |            0.6348 1.837  0.666  |        0.6932   0.515
+    21  |            0.6071 1.706  0.695  |        0.6931   0.507
+    26  |            0.5746 1.573  0.715  |        0.6931   0.501
+    30  |            0.5667 1.539  0.721  |        0.6931   0.507
+  final dev: with MIL-NCE acc 0.637 AUC 0.717 (head) | BCE only acc 0.499 AUC 0.501
+  reading: with MIL-NCE, sel AUC is flat for ~8 epochs (the contrastive term is arranging the space), then rises;
+  BCE alone never leaves bce = 0.693 = ln 2.
+
+checkpoint selection (P1b_pair_s0_e40, 40 epochs): torch.save whenever sel AUC improves (train_contrastive.py:215-217);
+  best epoch 40 (sel AUC 0.7642); last epoch sel AUC 0.7642
+  ALL_P1_s0_e40: all-data run, last of 40 epochs kept; its 'sel AUC' 0.927 is IN-SAMPLE (sel was training data)
+  ALL_P1_s1_e40: all-data run, last of 40 epochs kept; its 'sel AUC' 0.958 is IN-SAMPLE (sel was training data)
+  ALL_P1_s2_e40: all-data run, last of 40 epochs kept; its 'sel AUC' 0.957 is IN-SAMPLE (sel was training data)
+  ALL_P1_s3_e40: all-data run, last of 40 epochs kept; its 'sel AUC' 0.963 is IN-SAMPLE (sel was training data)
+
+>>> stage 7: python demo\scripts\run_pair_prediction.py 
+
+
+====================================================================================================
+STAGE 7 · live prediction  query BCg3zE796A  sentence nXA9Qpj2z7E_clip_11  (default demo pair: fold-0 dev positive)  system 4seed  device cpu
+====================================================================================================
+[1] cached features (the same files used by training and evaluation)
+    query 35 frames (~2.3 s), sentence 94 frames (~6.3 s), 100 numbers per frame
+    this is a LABELLED training pair (true is_present = 1, pair fold 'dev'). Held out from these models (fold-0 dev).
+
+[2] per model: sigma in 4 views -> handedness score;  [3] z-score with the model's own sel statistics
+    P1b_pair_s0_e40  plain +0.882 mirror +0.936 q-mirr +0.112 s-mirr +0.169 | same-hand +0.909 swapped +0.140 -> +0.909 | z +2.07
+    P1b_pair_s1_e40  plain +0.907 mirror +0.908 q-mirr +0.163 s-mirr +0.138 | same-hand +0.908 swapped +0.151 -> +0.908 | z +2.09
+    X1_pair_s2_e40   plain +0.852 mirror +0.770 q-mirr +0.114 s-mirr +0.040 | same-hand +0.811 swapped +0.077 -> +0.811 | z +1.75
+    X1_pair_s3_e40   plain +0.907 mirror +0.878 q-mirr +0.183 s-mirr +0.465 | same-hand +0.893 swapped +0.324 -> +0.893 | z +2.01
+    ensemble P1 = mean of z = +1.979
+
+[4] learned-space exemplars: 8 positive + 8 negative training sentences of this query (label pool: fit+sel; never this sentence or its broadcast)
+    lex (z-scored, mean over models) = +1.463
+
+====================================================================================================
+RESULT:  PRESENT   (fused score 0.9455 vs threshold 0.4780: sel-calibrated threshold (max sel accuracy))
+====================================================================================================
+  percentiles vs the 2,501 sel pairs: P1 0.954, exemplars 0.921  ->  fused = 0.75*P1 + 0.25*lex = 0.9455
+  without exemplars the fused score would be 0.9536 -> PRESENT; (model 1: plain-view sigma +0.882; the handedness score above combines all four views)
+  how to read the score: among fold-0 dev pairs (held out from the 4seed models) with a fused score in [0.9, 1.0), 98% were truly present (n = 403).
+  the score is a ranking percentile, not a calibrated probability; near the threshold the decision is uncertain.
+  true label: 1  ->  correct
+
+figure -> demo\visualizations\prediction_4seed_nXA9Qpj2z7E_clip_11_BCg3zE796A.png
+
+>>> stage 8: python demo\scripts\evaluate_predictions.py 
+
+
+====================================================================================================
+STAGE 8 · evaluation from saved out-of-fold predictions (25,392 labelled pairs, each predicted once)
+====================================================================================================
+[1] confusion matrix, 2-seed candidate, pooled OOF:
+                 predicted 0   predicted 1
+      truly 0     TN  9,219     FP  3,457
+      truly 1     FN  3,791     TP  8,925
+    accuracy  (TP+TN)/N          = 0.7146
+    precision TP/(TP+FP)         = 0.7208
+    recall    TP/(TP+FN)         = 0.7019
+    F1 (class 1)                 = 0.7112
+    macro-F1 = (F1_1 + F1_0)/2   = (0.7112 + 0.7178)/2 = 0.7145
+    ROC-AUC (ranking, threshold-free) = 0.8031
+    check with wpp.metrics.binary_metrics: accuracy 0.7146, macro-F1 0.7145, AUC 0.8031
+    (macro-F1 0.71452 rounds to 0.715; some earlier reports printed 0.714)
+
+[2] 5-fold out-of-fold results (every number from models/choices that never saw the pair):
+ fold  dev pairs  previous FINAL acc  candidate acc  candidate AUC
+    0       5034               0.586          0.708          0.797
+    1       4996               0.604          0.717          0.803
+    2       5073               0.592          0.729          0.814
+    3       5070               0.592          0.710          0.796
+    4       5219               0.584          0.709          0.805
+  pooled: previous FINAL 0.591 | candidate 0.715 (AUC 0.803) | training-free A9 alone 0.543
+  difference +0.123; 95% CI by pair [0.116, 0.131], by whole query sign [0.093, 0.155] (wider: pairs of one query are correlated)
+
+[3] threshold selection: chosen on fold-0 SEL (max sel accuracy) = 0.5207; on fold-0 dev that gives 0.7078; the best possible dev threshold would give 0.7155 (at 0.455)
+    -> choosing on sel loses only a little, and using dev to choose would be cheating.
+
+[4] ROC curves (candidate vs training-free A9): see the figure written at the end
+
+[5] protocols answer different questions (single P1 model, handedness view; saved eval files):
+    pair: new pairings of seen videos (official-like)    acc 0.701  AUC 0.782   (training-free A9: 0.544)
+    source: sentences from unseen broadcasts             acc 0.669  AUC 0.734   (training-free A9: 0.542)
+    qgroup: unseen query signs (30-epoch model)          acc 0.611  AUC 0.665   (training-free A9: 0.550)
+    numbers from different protocols are NOT comparable as 'better/worse': they measure different generalisation.
+
+[6] separate experiment, fold 0 only: 4-seed candidate acc 0.719, macro-F1 0.718, AUC 0.807
+    (not 5-fold validated; do not mix with the 5-fold 2-seed numbers above). No official val/test score exists.
+
+figure -> demo\visualizations\eval_confusion_roc_threshold.png
+
+>>> stage 9: python demo\scripts\ensemble_and_submission.py 
+
+
+====================================================================================================
+STAGE 9 · ensemble and fusion (4seed: P1b_pair_s0_e40, P1b_pair_s1_e40, X1_pair_s2_e40, X1_pair_s3_e40)
+====================================================================================================
+[1] fusion weights were chosen on the sel fold by AUC (fuse_candidates.py); top of the selection table:
+    old 0.00  P1 0.75  lex 0.25  -> sel AUC 0.8103
+    old 0.25  P1 0.75  lex 0.00  -> sel AUC 0.8090
+    old 0.25  P1 0.50  lex 0.25  -> sel AUC 0.8087
+    old 0.00  P1 1.00  lex 0.00  -> sel AUC 0.8064
+    -> the old SDTW/exemplar system gets weight 0: once the network is trained, it adds no information on sel (same choice in all 5 CV folds).
+
+[2] seed ensemble for the first 3 val pairs: z_k = (sigma_k - mean_k(sel)) / sd_k(sel), P1 = mean_k z_k
+       Lt5GAA6MIuM_clip_26 / RDzJd8q6Ze: sigma +0.617 +0.641 +0.442 +0.542 -> z +0.24 +0.32 -0.57 -0.14 -> P1 -0.037
+        g4GfKC7z-2M_clip_3 / dcELnU8MqZ: sigma +0.620 +0.670 +0.623 +0.684 -> z +0.26 +0.52 +0.57 +0.73 -> P1 +0.518
+        _kqmrJJkawM_clip_5 / IICUpwCQT6: sigma +0.975 +0.989 +0.945 +0.983 -> z +2.49 +2.62 +2.59 +2.56 -> P1 +2.566
+    why z-score first? each model's scores live on a slightly different scale; fixed sel statistics put them on one scale without letting a pair's score depend on the other pairs being scored.
+
+====================================================================================================
+STAGE 10 · predictions and submission files (written only to demo/sample_outputs/)
+====================================================================================================
+[3] val: first 3 pairs  (P1 and lex percentiles vs sel, fused = 0.75*P1 + 0.25*lex)
+    P1 -0.037 -> 0.472;  lex -0.188 -> 0.440;  fused 0.4642 >= 0.4780?  -> 0
+    P1 +0.518 -> 0.748;  lex +0.049 -> 0.643;  fused 0.7218 >= 0.4780?  -> 1
+    P1 +2.566 -> 1.000;  lex +2.688 -> 0.975;  fused 0.9936 >= 0.4780?  -> 1
+    pairs without any exemplar use the P1 percentile alone: 25 of 1413
+
+[4] val: 1413 official rows, 1413 unique pairs scored; threshold 0.4780 (sel-calibrated threshold from fusion_CANDIDATE_P1_4seed.json)
+    validate_submission: OK | columns ['sentence_id', 'query_id', 'is_present'] | rows 1413 | values [0, 1] | predicted positive rate 0.532
+    wrote demo\sample_outputs\demo_submission_val_4seed.csv; byte-identical to the official submission_val_CANDIDATE_P1_4seed.csv: True
+    agreement with submission_val_FINAL.csv                  : 61.0%
+    agreement with submission_val_CANDIDATE_P1.csv           : 90.5%
+    agreement with submission_val_CANDIDATE_P1_ALLDATA_4seed.csv: 87.0%
+
+[4] test: 1413 official rows, 1412 unique pairs scored; threshold 0.4780 (sel-calibrated threshold from fusion_CANDIDATE_P1_4seed.json)
+    duplicate row in the official CSV (kept in place; both copies get the same prediction):
+              sentence_id    query_id  is_present
+400   u0z0W0CssbQ_clip_16  Ez6ONNZgfC           0
+1101  u0z0W0CssbQ_clip_16  Ez6ONNZgfC           0
+    validate_submission: OK | columns ['sentence_id', 'query_id', 'is_present'] | rows 1413 | values [0, 1] | predicted positive rate 0.517
+    wrote demo\sample_outputs\demo_submission_test_4seed.csv; byte-identical to the official submission_test_CANDIDATE_P1_4seed.csv: True
+    agreement with submission_test_FINAL.csv                 : 61.0%
+    agreement with submission_test_CANDIDATE_P1.csv          : 92.1%
+    agreement with submission_test_CANDIDATE_P1_ALLDATA_4seed.csv: 85.8%
+
+Agreement only says how often two systems give the same answer; it is NOT accuracy (val/test labels are hidden).

@@ -1,0 +1,35 @@
+{
+  "name": "AUG_L3_shear_crop_s1",
+  "protocol": "qgroup",
+  "arch": "mil",
+  "no_qvideo": false,
+  "heads": [
+    "simcnn"
+  ],
+  "d": 128,
+  "layers": 4,
+  "dropout": 0.1,
+  "epochs": 20,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.01,
+  "patience": 5,
+  "velocity": false,
+  "no_aug": false,
+  "overfit": 0,
+  "predict": [],
+  "seed": 1,
+  "aug": [
+    "shear",
+    "crop"
+  ],
+  "aug_p": 0.5,
+  "zoom_max": 1.3,
+  "shear_max": 0.2,
+  "crop_max": 0.15,
+  "crop_mode": "resize",
+  "aug_pool": 4,
+  "threshold": 0.1175590381026268,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2",
+  "runtime_s": 142.635999917984
+}

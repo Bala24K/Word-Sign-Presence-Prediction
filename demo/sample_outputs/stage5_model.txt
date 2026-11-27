@@ -1,0 +1,57 @@
+
+====================================================================================================
+STAGE 5 · P1b_pair_s0_e40: ContrastiveSpotter (src/wpp/contrastive.py)
+====================================================================================================
+  enc.stem                            91,648 parameters
+  enc.conv + conv_norm                41,728 parameters
+  enc.pos (position table)           131,072 parameters
+  enc.dom (domain table)                 512 parameters
+  enc.tf (4 Transformer layers)    3,159,040 parameters
+  enc.norm + enc.pool                    769 parameters
+  xattn (cross-attention)            263,168 parameters
+  head (MLP)                         264,705 parameters
+  sm_t (soft-max sharpness)                1   -> total 3,952,643 parameters; trained args: d=256, layers=4, epoch kept=best sel AUC (not stored)
+
+====================================================================================================
+pair 1: query BCg3zE796A + sentence nXA9Qpj2z7E_clip_11   (true label 1)
+====================================================================================================
+input (standardised): query 1x35x100, sentence 1x94x100
+[1] SHARED encoder on the query (domain 1):
+   stem (Linear 100->256, GELU, Linear 256->256) : 1x35x100 -> 1x35x256
+   + residual grouped Conv1d(k=5, groups=8), LayerNorm : 1x35x256   (each frame now sees t-2..t+2)
+   + learned position pos[:35] 35x256 + domain embedding dom[1] (query)
+   4-layer Transformer (self-attention, 8 heads) + LayerNorm : 1x35x256
+   z = h / ||h||  (unit-length frame embeddings) : 1x35x256;  ||z[0,0]|| = 1.000
+   attention pooling: weights w 1x35 (sum 1.000, largest on frame 26) -> v 1x256
+[2] the SAME encoder (same weights) on the sentence (domain 0):
+   stem (Linear 100->256, GELU, Linear 256->256) : 1x94x100 -> 1x94x256
+   + residual grouped Conv1d(k=5, groups=8), LayerNorm : 1x94x256   (each frame now sees t-2..t+2)
+   + learned position pos[:94] 94x256 + domain embedding dom[0] (sentence)
+   4-layer Transformer (self-attention, 8 heads) + LayerNorm : 1x94x256
+   z = h / ||h||  (unit-length frame embeddings) : 1x94x256;  ||z[0,0]|| = 1.000
+   attention pooling: weights w 1x94 (sum 1.000, largest on frame 74) -> v 1x256
+    check vs SpotEncoder.forward: max |difference| = 0.00e+00
+[3] cosine similarity map A = z_s · z_qᵀ : 1x94x35  (sentence frames x query frames; values +0.33 .. +0.91)
+[4] alignment trace a_t = soft-max over query frames (sharpness exp(sm_t) = 5.6) : 1x94; best frame 66
+[5] MIL pooling: window maxima for widths (1, 5, 9, 17, 33) = 0.839 0.835 0.824 0.761 0.719
+    + top-5 mean 0.835, mean 0.667, global max of A 0.909 -> 1x8
+[6] interaction: v_q cross-attends over z_s -> c 1x256; [c, v_q, c*v_q, c-v_q] -> head input 1x1032 = 8 + 4x256
+[7] head MLP -> logit +3.489 (p = sigmoid = 0.970); check vs model.forward: 0.00e+00
+[8] DECISION SCORE (used at inference) σ = max_t <z_s[t], v_q> = +0.882 at sentence frame 68 (~4.5 s)  — plain view only; Stage 7 adds mirror views, 4 models and exemplars
+
+====================================================================================================
+pair 2: query BCg3zE796A + sentence QZBfmttsurc_clip_15   (true label 0)
+====================================================================================================
+input (standardised): query 1x35x100, sentence 1x52x100
+[1] SHARED encoder on the query (domain 1):
+[2] the SAME encoder (same weights) on the sentence (domain 0):
+    check vs SpotEncoder.forward: max |difference| = 0.00e+00
+[3] cosine similarity map A = z_s · z_qᵀ : 1x52x35  (sentence frames x query frames; values +0.02 .. +0.38)
+[4] alignment trace a_t = soft-max over query frames (sharpness exp(sm_t) = 5.6) : 1x52; best frame 10
+[5] MIL pooling: window maxima for widths (1, 5, 9, 17, 33) = 0.294 0.260 0.258 0.250 0.250
+    + top-5 mean 0.281, mean 0.228, global max of A 0.380 -> 1x8
+[6] interaction: v_q cross-attends over z_s -> c 1x256; [c, v_q, c*v_q, c-v_q] -> head input 1x1032 = 8 + 4x256
+[7] head MLP -> logit -3.680 (p = sigmoid = 0.025); check vs model.forward: 0.00e+00
+[8] DECISION SCORE (used at inference) σ = max_t <z_s[t], v_q> = +0.313 at sentence frame 10 (~0.7 s)  — plain view only; Stage 7 adds mirror views, 4 models and exemplars
+
+figure -> demo\visualizations\model_similarity_maps.png

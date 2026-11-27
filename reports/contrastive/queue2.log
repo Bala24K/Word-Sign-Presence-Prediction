@@ -1,0 +1,42 @@
+skip P1a_pair_noNCE_s0
+[P1a_pair_s1] protocol=pair fit=17857 sel=2501 dev=5034
+[P1a_pair_s1] params=3952643 best_sel_auc=0.7252 thr=0.016 | DEV n=5034 acc=0.6428 macroF1=0.6423 auc=0.7151 | fit auc=0.7911 | 1507s
+head   sel_auc=0.7252 | dev acc=0.6428 auc=0.7151 macroF1=0.6423
+sigma  sel_auc=0.7318 | dev acc=0.6516 auc=0.7219 macroF1=0.6502
+align  sel_auc=0.7256 | dev acc=0.6559 auc=0.7219 macroF1=0.6559
+sigma_handmax sel_auc=0.7421 | dev acc=0.6593 auc=0.7356 macroF1=0.6586
+sigma_4view sel_auc=0.7106 | dev acc=0.6488 auc=0.7085 macroF1=0.6410
+align_handmax sel_auc=0.7351 | dev acc=0.6593 auc=0.7347 macroF1=0.6589
+align_4view sel_auc=0.7080 | dev acc=0.6436 auc=0.7053 macroF1=0.6409
+head_tta sel_auc=0.7247 | dev acc=0.6444 auc=0.7207 macroF1=0.6441
+sigma_tta sel_auc=0.7371 | dev acc=0.6593 auc=0.7342 macroF1=0.6587
+align_tta sel_auc=0.7304 | dev acc=0.6597 auc=0.7332 macroF1=0.6593
+selected on sel: sigma_handmax
+vs_final_all_pairs_acc {'p1_acc': 0.6593166468017481, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': 0.11455284511860897, 'ci_auc': [np.float64(0.09552853754646619), np.float64(0.1324668947896824)], 'd_acc': 0.07132609141217461, 'ci_acc': [np.float64(0.05410944865751177), np.float64(0.08813793810207013)], 'n': 4879}
+[P1a_source_s0] protocol=source fit=17491 sel=2533 dev=5368
+[P1a_source_s0] params=3952643 best_sel_auc=0.6793 thr=0.150 | DEV n=5368 acc=0.6317 macroF1=0.6317 auc=0.6842 | fit auc=0.7979 | 47508s
+head   sel_auc=0.6793 | dev acc=0.6317 auc=0.6842 macroF1=0.6317
+sigma  sel_auc=0.6910 | dev acc=0.6405 auc=0.6953 macroF1=0.6405
+align  sel_auc=0.6862 | dev acc=0.6481 auc=0.6933 macroF1=0.6458
+sigma_handmax sel_auc=0.7052 | dev acc=0.6481 auc=0.7088 macroF1=0.6477
+sigma_4view sel_auc=0.6795 | dev acc=0.6287 auc=0.6796 macroF1=0.6247
+align_handmax sel_auc=0.7018 | dev acc=0.6481 auc=0.7073 macroF1=0.6481
+align_4view sel_auc=0.6761 | dev acc=0.6228 auc=0.6771 macroF1=0.6220
+head_tta sel_auc=0.6888 | dev acc=0.6269 auc=0.6926 macroF1=0.6231
+sigma_tta sel_auc=0.7022 | dev acc=0.6457 auc=0.7054 macroF1=0.6454
+align_tta sel_auc=0.6983 | dev acc=0.6457 auc=0.7036 macroF1=0.6456
+selected on sel: sigma_handmax
+[P1a_qgroup_s0] protocol=qgroup fit=18295 sel=2858 dev=4239
+[P1a_qgroup_s0] params=3952643 best_sel_auc=0.6264 thr=-0.263 | DEV n=4239 acc=0.5909 macroF1=0.5906 auc=0.6332 | fit auc=0.8884 | 1595s
+head   sel_auc=0.6264 | dev acc=0.5909 auc=0.6332 macroF1=0.5906
+sigma  sel_auc=0.6388 | dev acc=0.5942 auc=0.6348 macroF1=0.5941
+align  sel_auc=0.6366 | dev acc=0.5940 auc=0.6380 macroF1=0.5921
+sigma_handmax sel_auc=0.6408 | dev acc=0.6096 auc=0.6615 macroF1=0.6091
+sigma_4view sel_auc=0.6235 | dev acc=0.6178 auc=0.6592 macroF1=0.6123
+align_handmax sel_auc=0.6438 | dev acc=0.6105 auc=0.6653 macroF1=0.6105
+align_4view sel_auc=0.6284 | dev acc=0.6240 auc=0.6631 macroF1=0.6217
+head_tta sel_auc=0.6239 | dev acc=0.6013 auc=0.6469 macroF1=0.6002
+sigma_tta sel_auc=0.6377 | dev acc=0.6053 auc=0.6527 macroF1=0.6052
+align_tta sel_auc=0.6408 | dev acc=0.6067 auc=0.6560 macroF1=0.6065
+selected on sel: align_handmax

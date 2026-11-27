@@ -1,0 +1,25 @@
+INFO: INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Created TensorFlow Lite XNNPACK delegate for CPU.INFO: INFO: INFO: 
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.Created TensorFlow Lite XNNPACK delegate for CPU.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+
+Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+WARNING: Logging before InitGoogle() is written to STDERR
+WARNING: Logging before InitGoogle() is written to STDERR
+WARNING: Logging before InitGoogle() is written to STDERR
+WARNING: Logging before InitGoogle() is written to STDERR
+WARNING: Logging before InitGoogle() is written to STDERR
+30/360 done, 20s, failures 0
+60/360 done, 33s, failures 0
+90/360 done, 47s, failures 0
+120/360 done, 62s, failures 0
+150/360 done, 80s, failures 0
+180/360 done, 100s, failures 0
+210/360 done, 121s, failures 0
+240/360 done, 141s, failures 0
+270/360 done, 167s, failures 0
+300/360 done, 193s, failures 0
+330/360 done, 210s, failures 0
+360/360 done, 224s, failures 0
+total wall time 225s with 6 workers

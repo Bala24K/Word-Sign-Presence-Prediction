@@ -1,0 +1,43 @@
+{
+  "sample": {
+    "videos": 800,
+    "per_kind": 400,
+    "rule": "first N sorted train query / sentence IDs",
+    "resolution": "300x300 (checked on a sample of 150 videos)"
+  },
+  "1_noise_to_signal_hands_wrist_relative": {
+    "x": 0.3651,
+    "y": 0.341,
+    "z": 0.6753,
+    "n_hand_segments": 1424
+  },
+  "1_noise_to_signal_body_shoulder_frame": {
+    "x": 0.1367,
+    "y": 0.1382,
+    "z": 0.3,
+    "n_videos": 800
+  },
+  "2_bone_length_cv": {
+    "median_cv_2d": 0.1979,
+    "median_cv_3d": 0.1754,
+    "median_cv_3d_shuffled_z_control": 0.181,
+    "share_3d_more_constant_than_2d": 0.856,
+    "share_3d_more_constant_than_shuffled_control": 0.5748,
+    "n_bone_tracks": 28480
+  },
+  "3_shoulder_difference_std_in_shoulder_widths": {
+    "x": 0.0374,
+    "y": 0.0301,
+    "z": 0.1706
+  },
+  "spread_std_over_video": {
+    "hand_z_vs_x (frame widths)": [
+      0.0121,
+      0.0353
+    ],
+    "body_z_vs_x (shoulder widths)": [
+      0.2613,
+      0.0872
+    ]
+  }
+}

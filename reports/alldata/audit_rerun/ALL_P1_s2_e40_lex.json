@@ -1,0 +1,15 @@
+{
+  "WARNING": "IN-SAMPLE: this checkpoint was trained on ALL labelled pairs (train_on_all); sel/dev metrics here are training-fit diagnostics, not evaluations.",
+  "sel": {
+    "eligible": 0.975609756097561,
+    "auc_lex_plain": 0.847989247311828,
+    "auc_lex_mirror": 0.8429879032258064,
+    "auc_lex_tta": 0.8623494623655914
+  },
+  "dev": {
+    "eligible": 0.9692093762415575,
+    "auc_lex_plain": 0.8539570194939734,
+    "auc_lex_mirror": 0.8484551517626242,
+    "auc_lex_tta": 0.8699207033357027
+  }
+}

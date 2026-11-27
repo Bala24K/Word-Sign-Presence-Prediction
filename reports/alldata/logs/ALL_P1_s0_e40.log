@@ -1,0 +1,46 @@
+[ALL_P1_s0_e40] protocol=pair fit=25392 sel=2501 dev=5034
+featurized 9267 videos in 228s
+C:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py:210: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  sb += lb.item() * len(y); sn += float(ln) * len(y); n += len(y)
+ep00 bce=0.6935 nce=2.5159 sel_auc=0.5344 95s
+ep01 bce=0.6936 nce=2.3606 sel_auc=0.5594 66s
+ep02 bce=0.6934 nce=2.3038 sel_auc=0.5435 71s
+ep03 bce=0.6933 nce=2.2544 sel_auc=0.5436 70s
+ep04 bce=0.6932 nce=2.2241 sel_auc=0.5526 74s
+ep05 bce=0.6929 nce=2.1850 sel_auc=0.5585 75s
+ep06 bce=0.6904 nce=2.1513 sel_auc=0.5717 70s
+ep07 bce=0.6798 nce=2.1076 sel_auc=0.6194 60s
+ep08 bce=0.6736 nce=2.0694 sel_auc=0.6253 78s
+ep09 bce=0.6664 nce=2.0265 sel_auc=0.6400 76s
+ep10 bce=0.6604 nce=1.9881 sel_auc=0.6559 74s
+ep11 bce=0.6527 nce=1.9477 sel_auc=0.6762 74s
+ep12 bce=0.6441 nce=1.9059 sel_auc=0.6962 74s
+ep13 bce=0.6359 nce=1.8598 sel_auc=0.7158 75s
+ep14 bce=0.6286 nce=1.8129 sel_auc=0.7340 75s
+ep15 bce=0.6187 nce=1.7724 sel_auc=0.7505 70s
+ep16 bce=0.6092 nce=1.7209 sel_auc=0.7654 73s
+ep17 bce=0.5999 nce=1.6771 sel_auc=0.7790 73s
+ep18 bce=0.5897 nce=1.6361 sel_auc=0.7935 74s
+ep19 bce=0.5821 nce=1.5989 sel_auc=0.8067 73s
+ep20 bce=0.5711 nce=1.5584 sel_auc=0.8180 74s
+ep21 bce=0.5622 nce=1.5124 sel_auc=0.8287 73s
+ep22 bce=0.5512 nce=1.4672 sel_auc=0.8362 74s
+ep23 bce=0.5416 nce=1.4341 sel_auc=0.8457 73s
+ep24 bce=0.5336 nce=1.3941 sel_auc=0.8572 77s
+ep25 bce=0.5223 nce=1.3608 sel_auc=0.8673 77s
+ep26 bce=0.5093 nce=1.3102 sel_auc=0.8773 76s
+ep27 bce=0.5013 nce=1.2918 sel_auc=0.8864 78s
+ep28 bce=0.4889 nce=1.2468 sel_auc=0.8941 55s
+ep29 bce=0.4779 nce=1.2057 sel_auc=0.9007 69s
+ep30 bce=0.4706 nce=1.1813 sel_auc=0.9067 64s
+ep31 bce=0.4622 nce=1.1614 sel_auc=0.9109 60s
+ep32 bce=0.4578 nce=1.1359 sel_auc=0.9151 58s
+ep33 bce=0.4507 nce=1.1192 sel_auc=0.9186 58s
+ep34 bce=0.4436 nce=1.0899 sel_auc=0.9216 57s
+ep35 bce=0.4394 nce=1.0856 sel_auc=0.9237 68s
+ep36 bce=0.4356 nce=1.0825 sel_auc=0.9252 73s
+ep37 bce=0.4360 nce=1.0707 sel_auc=0.9260 72s
+ep38 bce=0.4344 nce=1.0735 sel_auc=0.9265 71s
+ep39 bce=0.4320 nce=1.0593 sel_auc=0.9268 74s
+[ALL_P1_s0_e40] params=3952643 best_sel_auc=0.9268 thr=0.275 | DEV n=5034 acc=0.8478 macroF1=0.8476 auc=0.9316 | fit auc=0.9312 | 3090s

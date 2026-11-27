@@ -1,0 +1,21 @@
+{
+  "name": "X2_pair_big_s0_e40",
+  "protocol": "pair",
+  "epochs": 40,
+  "bs": 32,
+  "lr": 0.0003,
+  "wd": 0.02,
+  "d": 384,
+  "layers": 6,
+  "dropout": 0.1,
+  "nce_weight": 0.3,
+  "tau": 0.07,
+  "smooth": 0.1,
+  "ema": 0.999,
+  "patience": 100,
+  "no_interaction": false,
+  "predict": [],
+  "seed": 0,
+  "train_on_sel": false,
+  "runtime_s": 2494.45419383049
+}

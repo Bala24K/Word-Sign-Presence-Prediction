@@ -1,0 +1,47 @@
+[P1a_pair_noNCE_full_s0] protocol=pair fit=17857 sel=2501 dev=5034
+featurized 9267 videos in 30s
+ep00 bce=0.6936 nce=0.0000 sel_auc=0.5078 67s
+ep01 bce=0.6937 nce=0.0000 sel_auc=0.4966 49s
+ep02 bce=0.6934 nce=0.0000 sel_auc=0.4870 51s
+ep03 bce=0.6932 nce=0.0000 sel_auc=0.4884 52s
+ep04 bce=0.6933 nce=0.0000 sel_auc=0.4970 49s
+ep05 bce=0.6932 nce=0.0000 sel_auc=0.4980 48s
+ep06 bce=0.6933 nce=0.0000 sel_auc=0.4895 48s
+ep07 bce=0.6932 nce=0.0000 sel_auc=0.4989 48s
+ep08 bce=0.6932 nce=0.0000 sel_auc=0.4957 47s
+ep09 bce=0.6932 nce=0.0000 sel_auc=0.5060 48s
+ep10 bce=0.6932 nce=0.0000 sel_auc=0.5168 48s
+ep11 bce=0.6932 nce=0.0000 sel_auc=0.5292 48s
+ep12 bce=0.6932 nce=0.0000 sel_auc=0.4890 47s
+ep13 bce=0.6932 nce=0.0000 sel_auc=0.5045 47s
+ep14 bce=0.6932 nce=0.0000 sel_auc=0.5026 48s
+ep15 bce=0.6932 nce=0.0000 sel_auc=0.5090 48s
+ep16 bce=0.6932 nce=0.0000 sel_auc=0.5150 49s
+ep17 bce=0.6932 nce=0.0000 sel_auc=0.5046 49s
+ep18 bce=0.6932 nce=0.0000 sel_auc=0.5266 48s
+ep19 bce=0.6932 nce=0.0000 sel_auc=0.5043 48s
+ep20 bce=0.6931 nce=0.0000 sel_auc=0.5066 49s
+ep21 bce=0.6931 nce=0.0000 sel_auc=0.5077 48s
+ep22 bce=0.6932 nce=0.0000 sel_auc=0.5026 48s
+ep23 bce=0.6931 nce=0.0000 sel_auc=0.5020 47s
+ep24 bce=0.6932 nce=0.0000 sel_auc=0.5008 48s
+ep25 bce=0.6931 nce=0.0000 sel_auc=0.5012 47s
+ep26 bce=0.6931 nce=0.0000 sel_auc=0.5044 47s
+ep27 bce=0.6932 nce=0.0000 sel_auc=0.5053 49s
+ep28 bce=0.6931 nce=0.0000 sel_auc=0.5079 48s
+ep29 bce=0.6931 nce=0.0000 sel_auc=0.5072 48s
+[P1a_pair_noNCE_full_s0] params=3952643 best_sel_auc=0.5292 thr=-0.003 | DEV n=5034 acc=0.4994 macroF1=0.4994 auc=0.5014 | fit auc=0.5091 | 1502s
+head   sel_auc=0.5292 | dev acc=0.4994 auc=0.5014 macroF1=0.4994
+sigma  sel_auc=0.5192 | dev acc=0.5171 auc=0.5283 macroF1=0.5171
+align  sel_auc=0.5142 | dev acc=0.5234 auc=0.5283 macroF1=0.5175
+sigma_handmax sel_auc=0.5232 | dev acc=0.5183 auc=0.5208 macroF1=0.5182
+sigma_4view sel_auc=0.5211 | dev acc=0.5181 auc=0.5214 macroF1=0.5161
+align_handmax sel_auc=0.5210 | dev acc=0.5127 auc=0.5221 macroF1=0.5045
+align_4view sel_auc=0.5187 | dev acc=0.5157 auc=0.5221 macroF1=0.5139
+head_tta sel_auc=0.5146 | dev acc=0.4865 auc=0.4838 macroF1=0.4864
+sigma_tta sel_auc=0.5178 | dev acc=0.5221 auc=0.5272 macroF1=0.5217
+align_tta sel_auc=0.5144 | dev acc=0.5139 auc=0.5286 macroF1=0.5122
+selected on sel: head
+vs_final_all_pairs_acc {'p1_acc': 0.499404052443385, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': -0.12082541458930918, 'ci_auc': [np.float64(-0.14380115748942401), np.float64(-0.09694376986408673)], 'd_acc': -0.08874769419963113, 'ci_acc': [np.float64(-0.10719922115187538), np.float64(-0.06845152695224435)], 'n': 4879}
+score_correlation_with_final -0.05712165632896261

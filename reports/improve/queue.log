@@ -1,0 +1,4 @@
+13:49 done X1_pair_s2_e40: [X1_pair_s2_e40] params=3952643 best_sel_auc=0.7666 thr=0.308 | DEV n=5034 acc=0.6832 macroF1=0.6825 auc=0.7624 | fit auc=0.9149 | 40617s
+14:38 done X1_pair_s3_e40: [X1_pair_s3_e40] params=3952643 best_sel_auc=0.7659 thr=0.288 | DEV n=5034 acc=0.6820 macroF1=0.6815 auc=0.7638 | fit auc=0.9131 | 2827s
+15:22 done X2_pair_big_s0_e40: [X2_pair_big_s0_e40] params=12112387 best_sel_auc=0.6827 thr=0.276 | DEV n=5034 acc=0.6140 macroF1=0.6136 auc=0.6785 | fit auc=0.7463 | 2494s
+16:07 done X3_pair_fitsel_s0_e40: [X3_pair_fitsel_s0_e40] params=3952643 best_sel_auc=0.9057 thr=0.253 | DEV n=5034 acc=0.6867 macroF1=0.6865 auc=0.7686 | fit auc=0.8995 | 2610s

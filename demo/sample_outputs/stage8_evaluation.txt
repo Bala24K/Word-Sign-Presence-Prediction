@@ -1,0 +1,42 @@
+
+====================================================================================================
+STAGE 8 · evaluation from saved out-of-fold predictions (25,392 labelled pairs, each predicted once)
+====================================================================================================
+[1] confusion matrix, 2-seed candidate, pooled OOF:
+                 predicted 0   predicted 1
+      truly 0     TN  9,219     FP  3,457
+      truly 1     FN  3,791     TP  8,925
+    accuracy  (TP+TN)/N          = 0.7146
+    precision TP/(TP+FP)         = 0.7208
+    recall    TP/(TP+FN)         = 0.7019
+    F1 (class 1)                 = 0.7112
+    macro-F1 = (F1_1 + F1_0)/2   = (0.7112 + 0.7178)/2 = 0.7145
+    ROC-AUC (ranking, threshold-free) = 0.8031
+    check with wpp.metrics.binary_metrics: accuracy 0.7146, macro-F1 0.7145, AUC 0.8031
+    (macro-F1 0.71452 rounds to 0.715; some earlier reports printed 0.714)
+
+[2] 5-fold out-of-fold results (every number from models/choices that never saw the pair):
+ fold  dev pairs  previous FINAL acc  candidate acc  candidate AUC
+    0       5034               0.586          0.708          0.797
+    1       4996               0.604          0.717          0.803
+    2       5073               0.592          0.729          0.814
+    3       5070               0.592          0.710          0.796
+    4       5219               0.584          0.709          0.805
+  pooled: previous FINAL 0.591 | candidate 0.715 (AUC 0.803) | training-free A9 alone 0.543
+  difference +0.123; 95% CI by pair [0.116, 0.131], by whole query sign [0.093, 0.155] (wider: pairs of one query are correlated)
+
+[3] threshold selection: chosen on fold-0 SEL (max sel accuracy) = 0.5207; on fold-0 dev that gives 0.7078; the best possible dev threshold would give 0.7155 (at 0.455)
+    -> choosing on sel loses only a little, and using dev to choose would be cheating.
+
+[4] ROC curves (candidate vs training-free A9): see the figure written at the end
+
+[5] protocols answer different questions (single P1 model, handedness view; saved eval files):
+    pair: new pairings of seen videos (official-like)    acc 0.701  AUC 0.782   (training-free A9: 0.544)
+    source: sentences from unseen broadcasts             acc 0.669  AUC 0.734   (training-free A9: 0.542)
+    qgroup: unseen query signs (30-epoch model)          acc 0.611  AUC 0.665   (training-free A9: 0.550)
+    numbers from different protocols are NOT comparable as 'better/worse': they measure different generalisation.
+
+[6] separate experiment, fold 0 only: 4-seed candidate acc 0.719, macro-F1 0.718, AUC 0.807
+    (not 5-fold validated; do not mix with the 5-fold 2-seed numbers above). No official val/test score exists.
+
+figure -> demo\visualizations\eval_confusion_roc_threshold.png

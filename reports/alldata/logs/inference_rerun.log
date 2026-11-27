@@ -1,0 +1,142 @@
+head   sel_auc=0.9268 | dev acc=0.8478 auc=0.9316 macroF1=0.8476
+sigma  sel_auc=0.9283 | dev acc=0.8530 auc=0.9317 macroF1=0.8526
+align  sel_auc=0.9208 | dev acc=0.8474 auc=0.9262 macroF1=0.8473
+sigma_handmax sel_auc=0.9552 | dev acc=0.8892 auc=0.9600 macroF1=0.8890
+sigma_4view sel_auc=0.9249 | dev acc=0.8449 auc=0.9263 macroF1=0.8448
+align_handmax sel_auc=0.9490 | dev acc=0.8860 auc=0.9547 macroF1=0.8860
+align_4view sel_auc=0.9226 | dev acc=0.8407 auc=0.9234 macroF1=0.8406
+head_tta sel_auc=0.9537 | dev acc=0.8897 auc=0.9587 macroF1=0.8895
+sigma_tta sel_auc=0.9547 | dev acc=0.8888 auc=0.9595 macroF1=0.8886
+align_tta sel_auc=0.9485 | dev acc=0.8856 auc=0.9543 macroF1=0.8856
+selected on sel: sigma_handmax
+vs_final_all_pairs_acc {'p1_acc': 0.8891537544696066, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': 0.33772313214262306, 'ci_auc': [np.float64(0.32191891713433557), np.float64(0.3528760253305912)], 'd_acc': 0.3010862881738061, 'ci_acc': [np.float64(0.28611908177905304), np.float64(0.31604837056773927)], 'n': 4879}
+score_correlation_with_final 0.2333234866767856
+plain  sel: eligible 0.976  AUC(eligible) 0.8154
+plain  dev: eligible 0.969  AUC(eligible) 0.8193
+mirror sel: eligible 0.976  AUC(eligible) 0.8372
+mirror dev: eligible 0.969  AUC(eligible) 0.8470
+{
+  "WARNING": "IN-SAMPLE: this checkpoint was trained on ALL labelled pairs (train_on_all); sel/dev metrics here are training-fit diagnostics, not evaluations.",
+  "sel": {
+    "eligible": 0.975609756097561,
+    "auc_lex_plain": 0.8153555107526882,
+    "auc_lex_mirror": 0.8371962365591398,
+    "auc_lex_tta": 0.8462083333333333
+  },
+  "dev": {
+    "eligible": 0.9692093762415575,
+    "auc_lex_plain": 0.8192551927636542,
+    "auc_lex_mirror": 0.8470468335946308,
+    "auc_lex_tta": 0.8520792059243127
+  }
+}
+ALL_P1_s0_e40 val: 1413 pairs; lex eligible 0.982
+ALL_P1_s0_e40 test: 1412 pairs; lex eligible 0.986
+head   sel_auc=0.9578 | dev acc=0.8768 auc=0.9536 macroF1=0.8765
+sigma  sel_auc=0.9577 | dev acc=0.8868 auc=0.9540 macroF1=0.8867
+align  sel_auc=0.9528 | dev acc=0.8762 auc=0.9490 macroF1=0.8762
+sigma_handmax sel_auc=0.9604 | dev acc=0.8983 auc=0.9628 macroF1=0.8982
+sigma_4view sel_auc=0.9308 | dev acc=0.8488 auc=0.9319 macroF1=0.8484
+align_handmax sel_auc=0.9548 | dev acc=0.8844 auc=0.9581 macroF1=0.8840
+align_4view sel_auc=0.9271 | dev acc=0.8458 auc=0.9306 macroF1=0.8456
+head_tta sel_auc=0.9581 | dev acc=0.8941 auc=0.9613 macroF1=0.8941
+sigma_tta sel_auc=0.9599 | dev acc=0.8979 auc=0.9623 macroF1=0.8978
+align_tta sel_auc=0.9543 | dev acc=0.8888 auc=0.9577 macroF1=0.8887
+selected on sel: sigma_handmax
+vs_final_all_pairs_acc {'p1_acc': 0.8982916170043703, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': 0.34075233529432525, 'ci_auc': [np.float64(0.32536991398638787), np.float64(0.356478905440342)], 'd_acc': 0.31010452961672474, 'ci_acc': [np.float64(0.2947325271572043), np.float64(0.3250666120106579)], 'n': 4879}
+score_correlation_with_final 0.22663947856224706
+plain  sel: eligible 0.976  AUC(eligible) 0.8507
+plain  dev: eligible 0.969  AUC(eligible) 0.8530
+mirror sel: eligible 0.976  AUC(eligible) 0.8295
+mirror dev: eligible 0.969  AUC(eligible) 0.8243
+{
+  "WARNING": "IN-SAMPLE: this checkpoint was trained on ALL labelled pairs (train_on_all); sel/dev metrics here are training-fit diagnostics, not evaluations.",
+  "sel": {
+    "eligible": 0.975609756097561,
+    "auc_lex_plain": 0.8507486559139785,
+    "auc_lex_mirror": 0.8294643817204301,
+    "auc_lex_tta": 0.8583521505376344
+  },
+  "dev": {
+    "eligible": 0.9692093762415575,
+    "auc_lex_plain": 0.8529960158425292,
+    "auc_lex_mirror": 0.8242502608774557,
+    "auc_lex_tta": 0.8584540259146675
+  }
+}
+ALL_P1_s1_e40 val: 1413 pairs; lex eligible 0.982
+ALL_P1_s1_e40 test: 1412 pairs; lex eligible 0.986
+head   sel_auc=0.9574 | dev acc=0.8901 auc=0.9600 macroF1=0.8901
+sigma  sel_auc=0.9561 | dev acc=0.8888 auc=0.9566 macroF1=0.8887
+align  sel_auc=0.9526 | dev acc=0.8850 auc=0.9544 macroF1=0.8850
+sigma_handmax sel_auc=0.9707 | dev acc=0.9150 auc=0.9737 macroF1=0.9149
+sigma_4view sel_auc=0.9382 | dev acc=0.8623 auc=0.9434 macroF1=0.8618
+align_handmax sel_auc=0.9668 | dev acc=0.9104 auc=0.9704 macroF1=0.9104
+align_4view sel_auc=0.9361 | dev acc=0.8631 auc=0.9416 macroF1=0.8628
+head_tta sel_auc=0.9702 | dev acc=0.9126 auc=0.9741 macroF1=0.9126
+sigma_tta sel_auc=0.9703 | dev acc=0.9150 auc=0.9735 macroF1=0.9149
+align_tta sel_auc=0.9665 | dev acc=0.9102 auc=0.9703 macroF1=0.9102
+selected on sel: sigma_handmax
+vs_final_all_pairs_acc {'p1_acc': 0.9149781485895908, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': 0.35108089805698806, 'ci_auc': [np.float64(0.3355413129466006), np.float64(0.3662886495210208)], 'd_acc': 0.3262963722074196, 'ci_acc': [np.float64(0.3117442098790736), np.float64(0.34105349456855916)], 'n': 4879}
+score_correlation_with_final 0.23889097699978704
+plain  sel: eligible 0.976  AUC(eligible) 0.8480
+plain  dev: eligible 0.969  AUC(eligible) 0.8540
+mirror sel: eligible 0.976  AUC(eligible) 0.8430
+mirror dev: eligible 0.969  AUC(eligible) 0.8485
+{
+  "WARNING": "IN-SAMPLE: this checkpoint was trained on ALL labelled pairs (train_on_all); sel/dev metrics here are training-fit diagnostics, not evaluations.",
+  "sel": {
+    "eligible": 0.975609756097561,
+    "auc_lex_plain": 0.847989247311828,
+    "auc_lex_mirror": 0.8429879032258064,
+    "auc_lex_tta": 0.8623494623655914
+  },
+  "dev": {
+    "eligible": 0.9692093762415575,
+    "auc_lex_plain": 0.8539570194939734,
+    "auc_lex_mirror": 0.8484551517626242,
+    "auc_lex_tta": 0.8699207033357027
+  }
+}
+ALL_P1_s2_e40 val: 1413 pairs; lex eligible 0.982
+ALL_P1_s2_e40 test: 1412 pairs; lex eligible 0.986
+head   sel_auc=0.9629 | dev acc=0.8977 auc=0.9625 macroF1=0.8976
+sigma  sel_auc=0.9650 | dev acc=0.8935 auc=0.9626 macroF1=0.8934
+align  sel_auc=0.9582 | dev acc=0.8921 auc=0.9592 macroF1=0.8921
+sigma_handmax sel_auc=0.9779 | dev acc=0.9209 auc=0.9782 macroF1=0.9207
+sigma_4view sel_auc=0.9508 | dev acc=0.8772 auc=0.9500 macroF1=0.8772
+align_handmax sel_auc=0.9720 | dev acc=0.9197 auc=0.9753 macroF1=0.9196
+align_4view sel_auc=0.9476 | dev acc=0.8760 auc=0.9489 macroF1=0.8759
+head_tta sel_auc=0.9747 | dev acc=0.9211 auc=0.9777 macroF1=0.9211
+sigma_tta sel_auc=0.9777 | dev acc=0.9205 auc=0.9778 macroF1=0.9203
+align_tta sel_auc=0.9718 | dev acc=0.9195 auc=0.9749 macroF1=0.9194
+selected on sel: sigma_handmax
+vs_final_all_pairs_acc {'p1_acc': 0.920937624155741, 'final_acc': 0.5860150973381009}
+vs_final_eligible {'d_auc': 0.3554743936804642, 'ci_auc': [np.float64(0.34030268692683185), np.float64(0.3708720899112472)], 'd_acc': 0.33183029309284684, 'ci_acc': [np.float64(0.3170680467308875), np.float64(0.34638245542119284)], 'n': 4879}
+score_correlation_with_final 0.23621097060010401
+plain  sel: eligible 0.976  AUC(eligible) 0.8524
+plain  dev: eligible 0.969  AUC(eligible) 0.8554
+mirror sel: eligible 0.976  AUC(eligible) 0.8616
+mirror dev: eligible 0.969  AUC(eligible) 0.8623
+{
+  "WARNING": "IN-SAMPLE: this checkpoint was trained on ALL labelled pairs (train_on_all); sel/dev metrics here are training-fit diagnostics, not evaluations.",
+  "sel": {
+    "eligible": 0.975609756097561,
+    "auc_lex_plain": 0.8523870967741936,
+    "auc_lex_mirror": 0.8616014784946237,
+    "auc_lex_tta": 0.8753346774193549
+  },
+  "dev": {
+    "eligible": 0.9692093762415575,
+    "auc_lex_plain": 0.8554184373566435,
+    "auc_lex_mirror": 0.8623166926283845,
+    "auc_lex_tta": 0.8757816661541538
+  }
+}
+ALL_P1_s3_e40 val: 1413 pairs; lex eligible 0.982
+ALL_P1_s3_e40 test: 1412 pairs; lex eligible 0.986
+val: wrote reports\alldata\audit_rerun\submission_val_CANDIDATE_P1_ALLDATA_4seed.csv rows=1413 rate target=0.5322 realised=0.5322 thr=0.4368 agree(4seed)=0.870 md5=6e2d409c74d040f84840443179903f58
+test: wrote reports\alldata\audit_rerun\submission_test_CANDIDATE_P1_ALLDATA_4seed.csv rows=1413 rate target=0.5177 realised=0.5177 thr=0.4387 agree(4seed)=0.858 md5=4fe7eb9712afc6557607684a1c024767

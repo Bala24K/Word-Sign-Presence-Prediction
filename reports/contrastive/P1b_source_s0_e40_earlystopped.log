@@ -1,0 +1,29 @@
+source split: dev queries seen in fit 0.988, dev sentences seen in fit 0.000
+[P1b_source_s0_e40] protocol=source fit=17491 sel=2533 dev=5368
+featurized 9267 videos in 28s
+c:\QuaternaryAnnum\WS-Presence-Prediction\wpp-isl\scripts\train_contrastive.py:198: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  sb += lb.item() * len(y); sn += float(ln) * len(y); n += len(y)
+ep00 bce=0.6935 nce=2.5382 sel_auc=0.5127 73s
+ep01 bce=0.6939 nce=2.3920 sel_auc=0.5520 61s
+ep02 bce=0.6934 nce=2.3300 sel_auc=0.5285 65s
+ep03 bce=0.6932 nce=2.2925 sel_auc=0.5177 54s
+ep04 bce=0.6932 nce=2.2552 sel_auc=0.5234 55s
+ep05 bce=0.6932 nce=2.2381 sel_auc=0.5177 54s
+ep06 bce=0.6932 nce=2.2117 sel_auc=0.5145 53s
+ep07 bce=0.6928 nce=2.1813 sel_auc=0.5108 53s
+ep08 bce=0.6911 nce=2.1405 sel_auc=0.5171 54s
+ep09 bce=0.6818 nce=2.1092 sel_auc=0.5408 54s
+early stop
+[P1b_source_s0_e40] params=3952643 best_sel_auc=0.5520 thr=0.012 | DEV n=5368 acc=0.5255 macroF1=0.5162 auc=0.5348 | fit auc=0.5356 | 611s
+head   sel_auc=0.5520 | dev acc=0.5255 auc=0.5348 macroF1=0.5162
+sigma  sel_auc=0.5697 | dev acc=0.5443 auc=0.5660 macroF1=0.5402
+align  sel_auc=0.5695 | dev acc=0.5464 auc=0.5679 macroF1=0.5459
+sigma_handmax sel_auc=0.5694 | dev acc=0.5484 auc=0.5660 macroF1=0.5368
+sigma_4view sel_auc=0.5358 | dev acc=0.5170 auc=0.5154 macroF1=0.5159
+align_handmax sel_auc=0.5683 | dev acc=0.5482 auc=0.5681 macroF1=0.5384
+align_4view sel_auc=0.5381 | dev acc=0.5160 auc=0.5196 macroF1=0.5083
+head_tta sel_auc=0.5471 | dev acc=0.5352 auc=0.5510 macroF1=0.5310
+sigma_tta sel_auc=0.5623 | dev acc=0.5469 auc=0.5640 macroF1=0.5369
+align_tta sel_auc=0.5605 | dev acc=0.5477 auc=0.5653 macroF1=0.5374
+selected on sel: sigma

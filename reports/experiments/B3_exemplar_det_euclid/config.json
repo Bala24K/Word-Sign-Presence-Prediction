@@ -1,0 +1,21 @@
+{
+  "name": "B3_exemplar_det_euclid",
+  "protocol": "pair",
+  "W": 12,
+  "stride": 4,
+  "cohort": 64,
+  "max_ex": 8,
+  "metric": "euclid",
+  "no_neg": false,
+  "exclude_same_source": true,
+  "pair_seeded": true,
+  "velocity": false,
+  "predict": [
+    "val",
+    "test"
+  ],
+  "seed": 0,
+  "threshold": 0.2013724446296692,
+  "runtime_s": 664.6265091896057,
+  "feat_config": "normalize1_hands_local1_face0_velocity0_trim_query1_trim_margin2"
+}

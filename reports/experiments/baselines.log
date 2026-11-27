@@ -1,0 +1,22 @@
+matched 28218 pairs in 26.3s (0.93 ms/pair)
+[A1_global] thr=-1.0026 DEV n=4239 acc=0.5112 f1=0.4504 P=0.5221 R=0.3960 auc=0.5224 | calib acc=0.5144
+matched 28218 pairs in 58.4s (2.07 ms/pair)
+[A2_sliding] thr=-1.4140 DEV n=4239 acc=0.5272 f1=0.5103 P=0.5359 R=0.4869 auc=0.5420 | calib acc=0.5215
+matched 28218 pairs in 43.6s (1.55 ms/pair)
+[A3_sdtw] thr=-1.3627 DEV n=4239 acc=0.5308 f1=0.5339 P=0.5365 R=0.5312 auc=0.5411 | calib acc=0.5250
+matched 28218 pairs in 30.8s (1.09 ms/pair)
+[A4_sdtw_raw] thr=-1.8622 DEV n=4239 acc=0.5195 f1=0.5678 P=0.5208 R=0.6241 auc=0.5167 | calib acc=0.5134
+matched 28218 pairs in 36.5s (1.29 ms/pair)
+[A5_sdtw_notrim] thr=-1.4940 DEV n=4239 acc=0.5155 f1=0.4557 P=0.5276 R=0.4011 auc=0.5313 | calib acc=0.5143
+matched 28218 pairs in 34.3s (1.21 ms/pair)
+[A7_sdtw_cos] thr=-0.6715 DEV n=4239 acc=0.5480 f1=0.5475 P=0.5545 R=0.5406 auc=0.5704 | calib acc=0.5416
+matched 28218 pairs in 36.7s (1.30 ms/pair)
+[A3p_sdtw_pair] thr=-1.3627 DEV n=5034 acc=0.5252 f1=0.4915 P=0.5360 R=0.4538 auc=0.5303 | calib acc=0.5262
+matched 28218 pairs in 43.5s (1.54 ms/pair)
+[A2p_sliding_pair] thr=-1.4240 DEV n=5034 acc=0.5211 f1=0.4702 P=0.5334 R=0.4204 auc=0.5270 | calib acc=0.5229
+matched 28218 pairs in 33.9s (1.20 ms/pair)
+cohort normalization (snorm) 993.0s
+[A8_sdtw_snorm] thr=0.3543 DEV n=4239 acc=0.5485 f1=0.5049 P=0.5668 R=0.4552 auc=0.5700 | calib acc=0.5441
+matched 28218 pairs in 37.0s (1.31 ms/pair)
+cohort normalization (snorm) 944.0s
+[A9_sdtw_cos_snorm] thr=0.3417 DEV n=4239 acc=0.5504 f1=0.5135 P=0.5671 R=0.4692 auc=0.5819 | calib acc=0.5446

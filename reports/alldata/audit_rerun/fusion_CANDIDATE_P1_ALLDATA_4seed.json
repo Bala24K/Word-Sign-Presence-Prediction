@@ -1,0 +1,43 @@
+{
+  "tag": "CANDIDATE_P1_ALLDATA_4seed",
+  "selftest": false,
+  "runs": [
+    "ALL_P1_s0_e40",
+    "ALL_P1_s1_e40",
+    "ALL_P1_s2_e40",
+    "ALL_P1_s3_e40"
+  ],
+  "weights": {
+    "p1": 0.75,
+    "lex": 0.25
+  },
+  "weights_source": "reports/contrastive/fusion_CANDIDATE_P1_4seed.json",
+  "threshold_rule": "per split: rate of the sel-calibrated 4-seed candidate on the same unique pairs; t = midpoint of k-th/(k+1)-th largest fused score, k = round(rate * n)",
+  "ecdf_reference": "the all-data models' own scores on the 2,501 sel pairs (IN-SAMPLE; values only, no labels)",
+  "val": {
+    "n_rows": 1413,
+    "n_unique_pairs": 1413,
+    "target_rate": 0.5322009907997169,
+    "threshold": 0.43675904638144747,
+    "realised_rate_unique": 0.5322009907997169,
+    "realised_rate_rows": 0.5322009907997169,
+    "lex_available": 0.9823071479122435,
+    "agreement_with_4seed_candidate": 0.8697806086341118,
+    "agreement_with_FINAL": 0.6142958244869073,
+    "spearman_score_vs_4seed_candidate": 0.9114913649029254,
+    "md5": "6e2d409c74d040f84840443179903f58"
+  },
+  "test": {
+    "n_rows": 1413,
+    "n_unique_pairs": 1412,
+    "target_rate": 0.5177053824362606,
+    "threshold": 0.43869577169132346,
+    "realised_rate_unique": 0.5177053824362606,
+    "realised_rate_rows": 0.5173389950460014,
+    "lex_available": 0.9858356940509915,
+    "agreement_with_4seed_candidate": 0.8584571832979476,
+    "agreement_with_FINAL": 0.6157112526539278,
+    "spearman_score_vs_4seed_candidate": 0.9105246511997983,
+    "md5": "4fe7eb9712afc6557607684a1c024767"
+  }
+}

@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+models/**/*.task
+models/**/*.pt
+outputs/
+*.npz
+.ipynb_checkpoints/
+node_modules/
+tools/docs/node_modules/
+
+# model checkpoints anywhere (not only under models/)
+*.pt
+# Office lock / temp files
+~$*
+*.tmp

@@ -1,0 +1,20 @@
+{
+  "name": "CV2_P1_s1_e40",
+  "protocol": "pair_cv2",
+  "epochs": 40,
+  "bs": 32,
+  "lr": 0.0003,
+  "wd": 0.02,
+  "d": 256,
+  "layers": 4,
+  "dropout": 0.1,
+  "nce_weight": 0.3,
+  "tau": 0.07,
+  "smooth": 0.1,
+  "ema": 0.999,
+  "patience": 100,
+  "no_interaction": false,
+  "predict": [],
+  "seed": 1,
+  "runtime_s": 2131.5631256103516
+}
